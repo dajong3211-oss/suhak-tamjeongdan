@@ -340,9 +340,57 @@ window.installSecondaryScreens = function installSecondaryScreens(app) {
     }
   }
 
+  /* 연결 피드백: 맞으면 어떤 공통점인지, 틀리면 각각 어떤 원리인지 알려 줌 */
+  const PRINCIPLE = {
+    103: { name: '평면과 입체의 연결', desc: '평면도형과 입체도형은 펼치고 접으며 서로 이어져 있어요.' },
+    104: { name: '움직임과 변화의 관계', desc: '움직이는 것이 어떻게 변하는지 규칙으로 살펴봐요.' },
+    105: { name: '변화의 규칙과 시각적 표현', desc: '규칙적인 변화가 아름다운 그림을 만들어요.' },
+  };
+  const SHORT = {
+    '그래프의 기울기는 어떻게 변할까?': '그래프의 기울기',
+    '원이 직선 위를 굴러갈 때 원 위의 점은 어떻게 움직일까?': '굴러가는 원 위의 점',
+  };
+  const shortName = item => SHORT[item.label] || item.label;
+  const hasFinal = word => { const c = word.trim().slice(-1).charCodeAt(0); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0; };
+  const topic = w => `‘${w}’${hasFinal(w) ? '은' : '는'}`;
+  const andWord = w => `‘${w}’${hasFinal(w) ? '과' : '와'}`;
+  const feedback = document.createElement('div');
+  feedback.className = 'pair-feedback';
+  feedback.setAttribute('role', 'status');
+  feedback.hidden = true;
+  pairPage.append(feedback);
+  let feedbackTimer;
+  function showFeedback(ok, title, body) {
+    window.clearTimeout(feedbackTimer);
+    feedback.className = 'pair-feedback ' + (ok ? 'is-ok' : 'is-wrong');
+    feedback.innerHTML = '';
+    const h = document.createElement('strong'); h.textContent = title;
+    const p = document.createElement('p'); p.textContent = body;
+    feedback.append(h, p);
+    feedback.hidden = false;
+    feedback.classList.remove('is-pop'); void feedback.offsetWidth; feedback.classList.add('is-pop');
+    feedbackTimer = window.setTimeout(() => { feedback.hidden = true; }, ok ? 3200 : 5200);
+  }
+  function hideFeedback() { window.clearTimeout(feedbackTimer); feedback.hidden = true; }
+  function wrongWire(a, b) {
+    const [left, right] = a.side === 'left' ? [a, b] : [b, a];
+    const wire = document.createElementNS(svgNs, 'path');
+    wire.classList.add('connection-wrong');
+    drawWire(wire, port(left), port(right));
+    wires.append(wire);
+    window.setTimeout(() => wire.remove(), 900);
+    for (const it of [a, b]) {
+      const btn = choices.get(it);
+      btn?.classList.remove('is-wrong'); void btn?.offsetWidth; btn?.classList.add('is-wrong');
+    }
+  }
+
   function connect(first, second) {
     selectedItem = null;
     if (first.key === second.key) {
+      const pr = PRINCIPLE[first.key];
+      const [l, r] = first.side === 'left' ? [first, second] : [second, first];
+      showFeedback(true, '공통점 발견!', `${andWord(shortName(l))} ${topic(shortName(r))} 모두 〈${pr.name}〉 원리예요. ${pr.desc}`);
       const [left, right] = first.side === 'left' ? [first, second] : [second, first];
       const wire = document.createElementNS(svgNs, 'path');
       drawWire(wire, port(left), port(right));
@@ -352,10 +400,14 @@ window.installSecondaryScreens = function installSecondaryScreens(app) {
       if (solvedPairs.size === pairCount) {
         completionTimer = window.setTimeout(() => {
           if (app.currentPage === 100 && solvedPairs.size === pairCount) app.openSecondary(101);
-        }, 650);
+        }, 2600); // 마지막 공통점 설명을 읽을 시간
       }
     } else {
       app.soundFx.playWrong();
+      const a = PRINCIPLE[first.key], b = PRINCIPLE[second.key];
+      showFeedback(false, '앗, 공통점이 달라요!',
+        `${topic(shortName(first))} 〈${a.name}〉, ${topic(shortName(second))} 〈${b.name}〉 원리예요. 같은 원리를 가진 짝을 다시 찾아 보세요.`);
+      wrongWire(first, second);
     }
     updateChoices();
   }
@@ -372,6 +424,7 @@ window.installSecondaryScreens = function installSecondaryScreens(app) {
 
   function resetPairs() {
     window.clearTimeout(completionTimer);
+    hideFeedback();
     clearDrag();
     selectedItem = null;
     solvedPairs.clear();
@@ -470,8 +523,44 @@ window.installSecondaryScreens = function installSecondaryScreens(app) {
   principleStatus.setAttribute('role', 'status');
   principleStatus.textContent = '세 가지 원리 확인 완료';
   app.pages[76].append(principleStatus);
+  /* 원리를 확인하면 연결고리 카드 위에 '확인 완료' 도장이 쾅 찍힘 */
+  const cardBoxes = { 77: [100, 140, 312, 450], 78: [460, 140, 312, 450], 79: [817, 140, 312, 450] };
+  const checkStamps = new Map();
+  const stamped = new Set();
+  for (const id of principles) {
+    const [x, y, w, h] = cardBoxes[id];
+    const st = document.createElement('span');
+    st.className = 'principle-check-stamp';
+    st.setAttribute('aria-hidden', 'true');
+    st.textContent = '확인 완료';
+    st.style.left = ((x + w / 2) / 1223 * 100) + '%';
+    st.style.top = ((y + h * .34) / 688 * 100) + '%';
+    app.pages[76].append(st);
+    checkStamps.set(id, st);
+  }
+  function stampNewChecks() {
+    let n = 0;
+    for (const id of principles) {
+      const st = checkStamps.get(id);
+      const on = visitedPrinciples.has(id);
+      st.classList.toggle('is-checked', on);
+      if (!on) { stamped.delete(id); st.classList.remove('is-stamping'); continue; }
+      if (stamped.has(id)) continue;
+      stamped.add(id);
+      const delay = 380 + n * 260;
+      n++;
+      st.style.animationDelay = delay + 'ms';
+      st.classList.remove('is-stamping'); void st.offsetWidth; st.classList.add('is-stamping');
+      window.detectiveFx?.thud?.((delay + 120) / 1000, .8);
+    }
+  }
+  new MutationObserver(() => {
+    if (app.pages[76].classList.contains('is-active')) stampNewChecks();
+  }).observe(app.pages[76], { attributes: true, attributeFilter: ['class'] });
   function updatePrincipleStatus() {
     const allRead = visitedPrinciples.size === principles.length;
+    for (const id of principles) checkStamps.get(id)?.classList.toggle('is-checked', visitedPrinciples.has(id) && stamped.has(id));
+    if (!visitedPrinciples.size) stamped.clear();
     connectEntry.hidden = !allRead;
     principleStatus.hidden = !allRead;
   }

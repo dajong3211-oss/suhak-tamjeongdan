@@ -1623,7 +1623,7 @@
     })();
 
     // 다른 스크립트에서 직접 부를 수 있게 공개
-    window.detectiveFx = { stamp, confetti, irisOpen, caseClosedFx, wrongFx, coverIntro, ghostTour, recordSaved };
+    window.detectiveFx = { stamp, thud: playThud, confetti, irisOpen, caseClosedFx, wrongFx, coverIntro, ghostTour, recordSaved };
   }
 
   // KioskApp이 만들어진 뒤 연결

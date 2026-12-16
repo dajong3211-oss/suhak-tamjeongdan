@@ -345,3 +345,71 @@ html, body, #kiosk-stage { overflow: clip; }
 }
 .record-title-art { left: 23.96%; top: 8.14%; width: 52.58%; height: 31.1%; }
 .record-lantern-art { left: 82.17%; top: 58.57%; width: 20.2%; height: 32.4%; }
+
+/* ===== 수학 연결고리: 원리 '확인 완료' 도장 ===== */
+.principle-check-stamp {
+  position: absolute;
+  z-index: 22;
+  padding: 10px 26px 8px;
+  border: 7px solid #b8281f;
+  border-radius: 12px;
+  background: rgba(255, 246, 228, .82);
+  box-shadow: inset 0 0 0 4px rgba(255, 246, 228, .82), inset 0 0 0 7px #b8281f;
+  color: #b8281f;
+  font: 900 50px/1 'Jua', Pretendard, 'Malgun Gothic', sans-serif;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  opacity: 0;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='r'%3E%3CfeTurbulence baseFrequency='.09' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E");
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='r'%3E%3CfeTurbulence baseFrequency='.09' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E");
+}
+.principle-check-stamp.is-checked { opacity: 1; }
+.principle-check-stamp.is-stamping { animation: principleStamp .42s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes principleStamp {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(-20deg) scale(2.2); }
+  60% { opacity: 1; transform: translate(-50%, -50%) rotate(-11deg) scale(.92); }
+  100% { opacity: 1; transform: translate(-50%, -50%) rotate(-12deg) scale(1); }
+}
+
+/* ===== 공통 원리 연결: 맞음/틀림 피드백 ===== */
+.pair-feedback {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  top: 50%;
+  width: 38%;
+  box-sizing: border-box;
+  padding: 26px 30px 24px;
+  border: 5px solid #271b1a;
+  border-radius: 22px;
+  background: #fff6dc;
+  color: #271b1a;
+  text-align: center;
+  box-shadow: 0 10px 0 rgba(0, 0, 0, .28);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.pair-feedback[hidden] { display: none; }
+.pair-feedback strong { display: block; margin-bottom: 12px; font: 400 44px/1.1 'Jua', Pretendard, sans-serif; }
+.pair-feedback p { margin: 0; font: 700 26px/1.5 Pretendard, 'Malgun Gothic', sans-serif; word-break: keep-all; }
+.pair-feedback.is-ok { border-color: #2f7a3c; }
+.pair-feedback.is-ok strong { color: #2f7a3c; }
+.pair-feedback.is-wrong { border-color: #b8281f; }
+.pair-feedback.is-wrong strong { color: #b8281f; }
+.pair-feedback.is-pop { animation: pairFeedbackPop .38s cubic-bezier(.3, 1.4, .5, 1) both; }
+@keyframes pairFeedbackPop { from { opacity: 0; transform: translate(-50%, -40%) scale(.85); } }
+/* 잘못 이은 선: 빨간 점선이 잠깐 보였다 사라짐 */
+.connection-wire .connection-wrong {
+  fill: none;
+  stroke: #e0483c;
+  stroke-width: 6;
+  stroke-dasharray: 14 10;
+  stroke-linecap: round;
+  animation: wrongWire .9s ease-out both;
+}
+@keyframes wrongWire { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
+/* 잘못 고른 카드는 고개를 젓듯 흔들림 */
+[data-pair-side].is-wrong { animation: pairShake .45s ease-in-out; }
+@keyframes pairShake { 0%, 100% { translate: 0; } 20% { translate: -10px; } 40% { translate: 9px; } 60% { translate: -6px; } 80% { translate: 4px; } }
