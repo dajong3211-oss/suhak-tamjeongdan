@@ -4379,7 +4379,9 @@
         this.onSolved = onSolved;
 
         this.TARGET_ANGLE = 120;
-        this.TOLERANCE = 10;
+        // 아이들 팔 자세는 흔들리기 쉬워서 ±15°까지 인정
+        this.TOLERANCE = 15;
+        this.lastMissReason = '';
         this.HOLD_REQUIRED_MS = 650;
 
         this.stream = null;
@@ -4688,7 +4690,11 @@
             this.holdFillEl.style.width = '0%';
             this.readoutSubEl.textContent = this.modelStatus === 'loading'
               ? '동작 인식 모델을 불러오는 중…'
-              : '양쪽 어깨와 손목이 모두 보이게 서 주세요';
+              : ({
+                shoulders: '화면 가운데에 서서 어깨가 보이게 해 주세요',
+                arms: '한 걸음 뒤로 물러나 양손이 화면에 보이게 해 주세요',
+                out: '양팔을 몸 옆으로 쭉 펴 주세요'
+              })[this.lastMissReason] || '양쪽 어깨와 팔이 모두 보이게 서 주세요';
           }
           return;
         }
@@ -4704,8 +4710,8 @@
         const displayDeg = Math.round(angle);
         if (!this.isSolved) {
           const inRange = Math.abs(angle - this.TARGET_ANGLE) <= this.TOLERANCE;
-          const reliable = Math.abs(geometry.angle - this.TARGET_ANGLE) <= this.TOLERANCE + 8;
-          if (inRange && reliable && consecutive) {
+          const reliable = Math.abs(geometry.angle - this.TARGET_ANGLE) <= this.TOLERANCE + 12;
+          if (inRange && reliable && samePose && elapsed <= 250) {
             this.holdMs = Math.min(this.HOLD_REQUIRED_MS, this.holdMs + dt);
           } else if (Math.abs(angle - this.TARGET_ANGLE) > this.TOLERANCE + 4) {
             this.holdMs = 0;
@@ -4746,20 +4752,58 @@
       extractPoseGeometry(lm, isTracked = false) {
         const leftShoulder = this.mapLandmarkToCanvas(lm[11]);
         const rightShoulder = this.mapLandmarkToCanvas(lm[12]);
-        const leftWrist = this.mapLandmarkToCanvas(lm[15]);
-        const rightWrist = this.mapLandmarkToCanvas(lm[16]);
-        const minVisibility = isTracked ? 0.24 : 0.30;
-        if ([leftShoulder, rightShoulder, leftWrist, rightWrist].some(
-          point => !point.inFrame || point.vis < minVisibility
-        )) return null;
-
+        const shoulderVis = isTracked ? 0.22 : 0.28;
+        const armVis = isTracked ? 0.12 : 0.18;
+        this.lastMissReason = '';
+        if ([leftShoulder, rightShoulder].some(p => !p.inFrame || p.vis < shoulderVis)) {
+          this.lastMissReason = 'shoulders';
+          return null;
+        }
         const shoulderDelta = rightShoulder.x - leftShoulder.x;
-        if (Math.abs(shoulderDelta) < this.canvasEl.width * 0.028) return null;
-        const leftArm = { x: leftWrist.x - leftShoulder.x, y: leftWrist.y - leftShoulder.y };
-        const rightArm = { x: rightWrist.x - rightShoulder.x, y: rightWrist.y - rightShoulder.y };
+        if (Math.abs(shoulderDelta) < this.canvasEl.width * 0.028) {
+          this.lastMissReason = 'shoulders';
+          return null;
+        }
+
+        // 팔 방향: 손목을 기준으로, 팔꿈치도 함께 써서 흔들림을 줄임.
+        // 손목이 안 보이거나 화면 밖이면 팔꿈치 방향으로 대신 잼.
+        const armVector = (shoulder, elbowLm, wristLm) => {
+          const elbow = this.mapLandmarkToCanvas(elbowLm);
+          const wrist = this.mapLandmarkToCanvas(wristLm);
+          const okElbow = elbow.inFrame && elbow.vis >= armVis;
+          const okWrist = wrist.inFrame && wrist.vis >= armVis;
+          const unit = (p) => {
+            const x = p.x - shoulder.x, y = p.y - shoulder.y;
+            const len = Math.hypot(x, y);
+            return len < 1 ? null : { x: x / len, y: y / len, len };
+          };
+          const e = okElbow ? unit(elbow) : null;
+          const w = okWrist ? unit(wrist) : null;
+          if (!e && !w) return null;
+          if (e && w) {
+            // 팔꿈치가 많이 굽었으면(35° 이상 차이) 손목 방향을 그대로 씀
+            const agree = e.x * w.x + e.y * w.y > Math.cos(35 * Math.PI / 180);
+            const we = agree ? 0.25 : 0, ww = 1;
+            const x = e.x * we + w.x * ww, y = e.y * we + w.y * ww;
+            const len = Math.hypot(x, y) || 1;
+            return { x: x / len * w.len, y: y / len * w.len };
+          }
+          const d = w || e;
+          const len = w ? w.len : e.len * 2;
+          return { x: d.x * len, y: d.y * len };
+        };
+        const leftArm = armVector(leftShoulder, lm[13], lm[15]);
+        const rightArm = armVector(rightShoulder, lm[14], lm[16]);
+        if (!leftArm || !rightArm) {
+          this.lastMissReason = 'arms';
+          return null;
+        }
         const outward = Math.sign(shoulderDelta);
-        const minOutward = Math.max(this.canvasEl.width * 0.016, Math.abs(shoulderDelta) * 0.14);
-        if (leftArm.x * -outward < minOutward || rightArm.x * outward < minOutward) return null;
+        const minOutward = Math.max(this.canvasEl.width * 0.012, Math.abs(shoulderDelta) * 0.1);
+        if (leftArm.x * -outward < minOutward || rightArm.x * outward < minOutward) {
+          this.lastMissReason = 'out';
+          return null;
+        }
 
         const vertex = {
           x: (leftShoulder.x + rightShoulder.x) / 2,
