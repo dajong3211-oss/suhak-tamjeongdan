@@ -5606,7 +5606,11 @@
             });
             this.hunterInputEl.value = card.dataset.fraction;
             this.hunterInputEl.dispatchEvent(new Event('input', { bubbles: true }));
-            if (!this.isHunterPathSolved) this.soundFx.playSelectPop();
+            // 다른 문제처럼 틀린 카드를 고르면 바로 알려 줌 (소리·흔들림·안내)
+            if (!this.isHunterPathSolved) {
+              this.soundFx.playWrong();
+              this.showHunterFeedback('다시 생각해 보세요! 두 갈림길의 확률을 곱해 보세요.', 'is-wrong');
+            }
           });
         });
         this.hunterInputEl.addEventListener('keydown', (event) => {
