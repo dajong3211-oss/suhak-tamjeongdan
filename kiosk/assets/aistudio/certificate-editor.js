@@ -31,6 +31,8 @@ window.installCertificateEditor = function installCertificateEditor(app, canIssu
     <div class="certificate-photo">
       <video playsinline muted hidden></video>
       <canvas width="764" height="876" hidden></canvas>
+      <div class="certificate-face-guide" hidden></div>
+      <img class="certificate-outfit" src="certificate-art/detective-outfit.svg" alt="" hidden>
       <button type="button" data-certificate-camera>카메라 켜기</button>
     </div>
     <label class="certificate-name">탐정 <input required maxlength="24" autocomplete="off" placeholder="이름 입력" aria-label="탐정 이름"></label>
@@ -48,6 +50,9 @@ window.installCertificateEditor = function installCertificateEditor(app, canIssu
   const name = panel.querySelector('input');
   const cameraButton = panel.querySelector('[data-certificate-camera]');
   const status = panel.querySelector('.certificate-status');
+  // 사진에 씌우는 탐정 모자·코트 그림과, 카메라를 켜는 동안만 보이는 얼굴 위치 안내
+  const outfit = panel.querySelector('.certificate-outfit');
+  const faceGuide = panel.querySelector('.certificate-face-guide');
   panel.querySelector('.certificate-statement').textContent = statement.join('\n');
   panel.querySelector('.certificate-date').textContent = date;
   let stream = null;
@@ -60,6 +65,8 @@ window.installCertificateEditor = function installCertificateEditor(app, canIssu
     stream = null;
     video.srcObject = null;
     video.hidden = true;
+    outfit.hidden = true;
+    faceGuide.hidden = true;
     photo.hidden = !hasPhoto;
     cameraButton.disabled = false;
     cameraButton.textContent = hasPhoto ? '다시 찍기' : '카메라 켜기';
@@ -72,6 +79,7 @@ window.installCertificateEditor = function installCertificateEditor(app, canIssu
     const height = width / aspect;
     photo.getContext('2d').drawImage(video, (videoWidth - width) / 2, (videoHeight - height) / 2,
       width, height, 0, 0, photo.width, photo.height);
+    if (outfit.complete && outfit.naturalWidth) photo.getContext('2d').drawImage(outfit, 0, 0, photo.width, photo.height);
     hasPhoto = true;
     stopCamera();
     status.textContent = '사진을 찍었어요. 이름을 확인한 뒤 저장하거나 인쇄하세요.';
@@ -97,12 +105,14 @@ window.installCertificateEditor = function installCertificateEditor(app, canIssu
       stream = nextStream;
       video.srcObject = stream;
       video.hidden = false;
+      outfit.hidden = false;
+      faceGuide.hidden = false;
       photo.hidden = true;
       await video.play();
       if (request !== cameraRequest) return;
       cameraButton.textContent = '사진 찍기';
       cameraButton.disabled = false;
-      status.textContent = '사진 틀에 얼굴을 맞추고 사진 찍기를 눌러 주세요.';
+      status.textContent = '탐정 모자 아래 점선에 얼굴을 맞추고 사진 찍기를 눌러 주세요.';
     } catch {
       if (request !== cameraRequest) return;
       stopCamera();

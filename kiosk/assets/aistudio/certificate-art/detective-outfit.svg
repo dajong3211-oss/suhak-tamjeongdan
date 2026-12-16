@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 764 876" width="764" height="876">
+  <defs>
+    <!-- 체크무늬 탐정 모자 천 -->
+    <pattern id="plaid" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+      <rect width="56" height="56" fill="#b98a52"/>
+      <rect width="56" height="14" y="21" fill="#9c6f3d" opacity=".75"/>
+      <rect width="14" height="56" x="21" fill="#9c6f3d" opacity=".75"/>
+      <rect width="56" height="3" y="27" fill="#5a3a1c" opacity=".55"/>
+      <rect width="3" height="56" x="27" fill="#5a3a1c" opacity=".55"/>
+    </pattern>
+  </defs>
+  <g stroke="#2a140a" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+    <!-- ===== 탐정 모자 ===== -->
+    <!-- 뒤 챙 -->
+    <path d="M168 238 Q382 196 596 238 Q600 262 576 268 Q382 236 188 268 Q164 262 168 238 Z" fill="#8a5d30"/>
+    <!-- 모자 몸통 -->
+    <path d="M196 252 C196 120 286 46 382 46 C478 46 568 120 568 252 Q382 222 196 252 Z" fill="url(#plaid)"/>
+    <!-- 몸통 가운데 솔기 -->
+    <path d="M382 52 Q366 150 382 232" fill="none" stroke-width="5" opacity=".7"/>
+    <!-- 머리 위로 묶은 귀덮개와 리본 -->
+    <path d="M330 78 Q356 52 382 70 Q408 52 434 78 Q412 96 382 88 Q352 96 330 78 Z" fill="#7a5230"/>
+    <path d="M382 72 L356 38 Q348 30 340 40 L362 78 Z M382 72 L408 38 Q416 30 424 40 L402 78 Z" fill="#7a5230" stroke-width="6"/>
+    <circle cx="382" cy="76" r="11" fill="#5a3a1c" stroke-width="6"/>
+    <!-- 앞 챙 -->
+    <path d="M206 248 Q382 214 558 248 Q574 270 548 284 Q382 312 216 284 Q190 270 206 248 Z" fill="#a8783f"/>
+    <path d="M236 270 Q382 290 528 270" fill="none" stroke-width="4" opacity=".55"/>
+
+    <!-- ===== 탐정 코트 ===== -->
+    <!-- 코트 몸판 -->
+    <path d="M0 876 L0 776 C66 720 166 688 262 672 L502 672 C598 688 698 720 764 776 L764 876 Z" fill="#c8995a"/>
+    <!-- 어깨 견장 -->
+    <path d="M60 742 C110 712 160 698 212 690 L220 716 C170 724 120 738 72 766 Z" fill="#a8783f" stroke-width="7"/>
+    <path d="M704 742 C654 712 604 698 552 690 L544 716 C594 724 644 738 692 766 Z" fill="#a8783f" stroke-width="7"/>
+    <!-- 셔츠 -->
+    <path d="M300 668 L382 812 L464 668 Z" fill="#f4ead2"/>
+    <!-- 넥타이 -->
+    <path d="M370 706 L394 706 L404 790 L382 820 L360 790 Z" fill="#2f3b5c"/>
+    <!-- 리본 넥타이 매듭 -->
+    <path d="M382 694 L340 672 L336 716 Z M382 694 L424 672 L428 716 Z" fill="#b8322a"/>
+    <circle cx="382" cy="694" r="12" fill="#8e2219"/>
+    <!-- 세운 깃 -->
+    <path d="M262 672 L228 606 L318 642 L302 668 Z" fill="#b0814a"/>
+    <path d="M502 672 L536 606 L446 642 L462 668 Z" fill="#b0814a"/>
+    <!-- 라펠 -->
+    <path d="M262 672 L300 664 L382 812 L344 876 L300 876 L240 748 Z" fill="#b0814a"/>
+    <path d="M502 672 L464 664 L382 812 L420 876 L464 876 L524 748 Z" fill="#b0814a"/>
+    <!-- 단추 -->
+    <circle cx="292" cy="846" r="13" fill="#5a3a1c" stroke-width="6"/>
+    <circle cx="472" cy="846" r="13" fill="#5a3a1c" stroke-width="6"/>
+    <!-- 가슴의 돋보기 배지 -->
+    <circle cx="160" cy="808" r="30" fill="#e9f3f7" stroke-width="8"/>
+    <path d="M182 830 L214 862" stroke-width="14"/>
+    <path d="M146 796 Q156 786 168 788" fill="none" stroke="#ffffff" stroke-width="6"/>
+  </g>
+</svg>
