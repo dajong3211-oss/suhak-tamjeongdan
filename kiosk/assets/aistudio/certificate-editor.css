@@ -29,33 +29,103 @@
   background: #fde1a2;
 }
 .certificate-photo::before,
-.certificate-photo video,
 .certificate-photo canvas {
   position: absolute;
   width: 191px;
   height: 219px;
-  object-fit: cover;
 }
 .certificate-photo::before { content: ""; background: #271b1a; }
-/* 탐정 모자·코트 그림: 카메라 화면 위에 그대로 겹쳐 보이고, 찍으면 사진에 함께 들어감 */
-.certificate-photo .certificate-outfit {
+.certificate-photo [hidden] { display: none; }
+
+/* ===== 크게 찍는 화면: 사진 찍기 → 3·2·1 → 찰칵 → 확인(다시 찍기/완료하기) ===== */
+.certificate-shoot {
   position: absolute;
-  width: 191px;
-  height: 219px;
-  pointer-events: none;
-  animation: certOutfitIn .5s cubic-bezier(.3,1.3,.5,1) both;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 34px;
+  background: rgba(24, 14, 11, .82);
+  animation: certShootIn .28s ease-out both;
 }
-@keyframes certOutfitIn { from { opacity: 0; transform: translateY(-10px) scale(.96); } }
-/* 얼굴 위치 안내 점선 (사진에는 안 들어감) */
+.certificate-shoot[hidden] { display: none; }
+@keyframes certShootIn { from { opacity: 0; } }
+.certificate-shoot-frame {
+  position: relative;
+  width: 382px;
+  height: 438px;
+  border: 7px solid #271b1a;
+  outline: 10px solid #fde1a2;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #271b1a;
+  box-shadow: 0 0 0 17px #271b1a, 0 24px 40px rgba(0, 0, 0, .45);
+  animation: certFrameIn .42s cubic-bezier(.3, 1.25, .5, 1) both;
+}
+@keyframes certFrameIn { from { transform: scale(.5) translate(-110px, -40px); opacity: 0; } }
+.certificate-shoot-frame video,
+.certificate-shoot-frame canvas,
+.certificate-shoot-frame .certificate-outfit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.certificate-shoot-frame video { object-fit: cover; transform: scaleX(-1); }
+.certificate-shoot-frame [hidden] { display: none; }
+.certificate-shoot-frame .certificate-outfit { pointer-events: none; animation: certOutfitIn .5s .15s cubic-bezier(.3, 1.3, .5, 1) both; }
+@keyframes certOutfitIn { from { opacity: 0; transform: translateY(-14px) scale(.96); } }
+/* 얼굴 위치 안내 (사진에는 안 들어감) */
 .certificate-face-guide {
   position: absolute;
-  width: 71px; height: 88px;
-  transform: translateY(5px);
-  border: 2px dashed rgba(255, 246, 220, .85);
+  left: 50%; top: 52%;
+  width: 142px; height: 176px;
+  margin: -88px 0 0 -71px;
+  border: 3px dashed rgba(255, 246, 220, .9);
   border-radius: 50%;
   pointer-events: none;
 }
-.certificate-photo [hidden] { display: none; }
+.certificate-shoot-frame[data-mode="review"] .certificate-face-guide { display: none; }
+/* 3 · 2 · 1 */
+.certificate-count {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 400 190px/1 Jua, Pretendard, sans-serif;
+  color: #f9d931;
+  -webkit-text-stroke: 8px #271b1a;
+  paint-order: stroke fill;
+  text-shadow: 0 8px 0 rgba(0, 0, 0, .35);
+  pointer-events: none;
+}
+.certificate-count.is-pop { animation: certCount 1s ease-out both; }
+@keyframes certCount {
+  0% { transform: scale(1.7); opacity: 0; }
+  18% { transform: scale(1); opacity: 1; }
+  80% { transform: scale(.94); opacity: 1; }
+  100% { transform: scale(.8); opacity: 0; }
+}
+/* 찰칵 플래시 */
+.certificate-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.certificate-flash.is-on { animation: certFlash .55s ease-out both; }
+@keyframes certFlash { 0% { opacity: 0; } 12% { opacity: .95; } 100% { opacity: 0; } }
+.certificate-shoot-frame[data-mode="review"] canvas { animation: certPhoto .5s cubic-bezier(.3, 1.3, .5, 1) both; }
+@keyframes certPhoto { from { transform: scale(1.06) rotate(-2deg); } }
+.certificate-shoot-msg { margin: 30px 0 0; color: #fff6dc; font: 700 19px Pretendard, "Malgun Gothic", sans-serif; text-align: center; }
+.certificate-shoot-actions { display: flex; gap: 16px; margin-top: 14px; }
+.certificate-shoot-actions button { width: 170px; min-height: 52px; }
+.certificate-shoot-actions [data-shoot-retake] { background: #fff6dc; }
+.certificate-shoot-actions [hidden] { display: none; }
+.certificate-editor .certificate-shoot-close {
+  position: absolute;
+  top: 26px; right: 236px;
+  width: 50px; height: 50px;
+  padding: 0;
+  font-size: 22px;
+  background: #fff6dc;
+}
 .certificate-editor button {
   position: relative;
   border: 2px solid #2a140a;
