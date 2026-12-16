@@ -208,6 +208,153 @@ window.installCertificateEditor = function installCertificateEditor(app, canIssu
   });
   shoot.querySelector('[data-shoot-close]').addEventListener('click', closeShoot);
 
+  /* ================= 화면 키보드 (한글 두벌식 + 영어) =================
+     이름 칸을 누르면 아래에 키보드가 올라와 화면을 눌러 입력할 수 있음. 기기 자체 키보드는 띄우지 않음. */
+  const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  const JUNG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+  const JONG = ['', 'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄹ', 'ㄺ', 'ㄻ', 'ㄼ', 'ㄽ', 'ㄾ', 'ㄿ', 'ㅀ', 'ㅁ', 'ㅂ', 'ㅄ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+  const V_JOIN = { 'ㅗㅏ': 'ㅘ', 'ㅗㅐ': 'ㅙ', 'ㅗㅣ': 'ㅚ', 'ㅜㅓ': 'ㅝ', 'ㅜㅔ': 'ㅞ', 'ㅜㅣ': 'ㅟ', 'ㅡㅣ': 'ㅢ' };
+  const F_JOIN = { 'ㄱㅅ': 'ㄳ', 'ㄴㅈ': 'ㄵ', 'ㄴㅎ': 'ㄶ', 'ㄹㄱ': 'ㄺ', 'ㄹㅁ': 'ㄻ', 'ㄹㅂ': 'ㄼ', 'ㄹㅅ': 'ㄽ', 'ㄹㅌ': 'ㄾ', 'ㄹㅍ': 'ㄿ', 'ㄹㅎ': 'ㅀ', 'ㅂㅅ': 'ㅄ' };
+  const split = table => Object.fromEntries(Object.entries(table).map(([k, v]) => [v, [k[0], k[1]]]));
+  const V_SPLIT = split(V_JOIN), F_SPLIT = split(F_JOIN);
+  const SHIFT = { 'ㅂ': 'ㅃ', 'ㅈ': 'ㅉ', 'ㄷ': 'ㄸ', 'ㄱ': 'ㄲ', 'ㅅ': 'ㅆ', 'ㅐ': 'ㅒ', 'ㅔ': 'ㅖ' };
+  const KO_ROWS = ['ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ', 'ㅁㄴㅇㄹㅎㅗㅓㅏㅣ', 'ㅋㅌㅊㅍㅠㅜㅡ'];
+  const EN_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+  const MAX = Number(name.maxLength) || 24;
+  let done = '';
+  let cur = null; // 조합 중인 글자 { c: 초성, v: 중성, f: 종성 }
+  let lang = 'ko';
+  let shift = false;
+
+  const syllable = s => {
+    if (!s) return '';
+    if (s.c && s.v) return String.fromCharCode(0xAC00 + (CHO.indexOf(s.c) * 21 + JUNG.indexOf(s.v)) * 28 + JONG.indexOf(s.f || ''));
+    return s.c || s.v || '';
+  };
+  const render = () => { name.value = (done + syllable(cur)).slice(0, MAX); };
+  const commit = () => { done += syllable(cur); cur = null; };
+  const full = () => (done + syllable(cur)).length >= MAX;
+
+  function typeJamo(k) {
+    const isVowel = JUNG.includes(k);
+    if (!isVowel) {
+      if (cur && cur.c && cur.v && !cur.f && JONG.includes(k)) { cur.f = k; return; }
+      if (cur && cur.f && F_JOIN[cur.f + k]) { cur.f = F_JOIN[cur.f + k]; return; }
+      if (full()) return;
+      commit(); cur = { c: k }; return;
+    }
+    if (cur && cur.c && !cur.v) { cur.v = k; return; }
+    if (cur && cur.v && !cur.f && V_JOIN[cur.v + k]) { cur.v = V_JOIN[cur.v + k]; return; }
+    if (cur && cur.f) {
+      // 받침이 다음 글자의 첫소리로 넘어감 (예: 각+ㅏ → 가가)
+      let moved;
+      if (F_SPLIT[cur.f]) { [cur.f, moved] = F_SPLIT[cur.f]; } else { moved = cur.f; cur.f = null; }
+      commit(); cur = { c: moved, v: k }; return;
+    }
+    if (full()) return;
+    commit(); cur = { v: k };
+  }
+
+  function backspace() {
+    if (cur) {
+      if (cur.f) cur.f = F_SPLIT[cur.f] ? F_SPLIT[cur.f][0] : null;
+      else if (cur.v) { cur.v = V_SPLIT[cur.v] ? V_SPLIT[cur.v][0] : null; if (!cur.v && !cur.c) cur = null; }
+      else cur = null;
+      return;
+    }
+    done = Array.from(done).slice(0, -1).join('');
+  }
+
+  name.setAttribute('inputmode', 'none');
+  const kbd = document.createElement('div');
+  kbd.className = 'certificate-keyboard';
+  kbd.hidden = true;
+  kbd.setAttribute('role', 'group');
+  kbd.setAttribute('aria-label', '화면 키보드');
+  panel.append(kbd);
+
+  function keyBtn(label, action, cls = '') {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'kbd-key ' + cls;
+    b.textContent = label;
+    b.dataset.action = action;
+    return b;
+  }
+  function drawKeys() {
+    kbd.textContent = '';
+    const rows = lang === 'ko' ? KO_ROWS : EN_ROWS;
+    rows.forEach((row, i) => {
+      const r = document.createElement('div');
+      r.className = 'kbd-row';
+      if (i === 2) r.append(keyBtn('⇧', 'shift', 'kbd-wide' + (shift ? ' is-on' : '')));
+      for (const ch of row) {
+        const shown = lang === 'ko' ? (shift && SHIFT[ch] ? SHIFT[ch] : ch) : (shift ? ch.toUpperCase() : ch);
+        r.append(keyBtn(shown, 'char:' + shown));
+      }
+      if (i === 2) r.append(keyBtn('⌫', 'back', 'kbd-wide'));
+      kbd.append(r);
+    });
+    const last = document.createElement('div');
+    last.className = 'kbd-row';
+    last.append(keyBtn(lang === 'ko' ? '한/A' : 'A/한', 'lang', 'kbd-wide kbd-dark'),
+      keyBtn('띄어쓰기', 'space', 'kbd-space'),
+      keyBtn('입력 완료', 'done', 'kbd-done'));
+    kbd.append(last);
+  }
+  function keySound() {
+    const fx = app.soundFx;
+    try {
+      const ctx = fx?.ensureContext?.();
+      if (!ctx || fx.isMuted || !fx.masterGain) return;
+      const t = ctx.currentTime + .005;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(1300, t); o.frequency.exponentialRampToValueAtTime(700, t + .05);
+      g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .07);
+      o.connect(g); g.connect(fx.masterGain); o.start(t); o.stop(t + .08);
+    } catch {}
+  }
+  function openKeyboard() {
+    if (!kbd.hidden) return;
+    done = name.value; cur = null; shift = false;
+    drawKeys();
+    kbd.hidden = false;
+    panel.classList.add('is-typing');
+  }
+  function closeKeyboard() {
+    if (kbd.hidden) return;
+    commit(); render();
+    kbd.hidden = true;
+    panel.classList.remove('is-typing');
+  }
+  kbd.addEventListener('pointerdown', e => e.preventDefault()); // 이름 칸의 포커스를 잃지 않게
+  kbd.addEventListener('click', e => {
+    const b = e.target.closest('.kbd-key');
+    if (!b) return;
+    keySound();
+    const a = b.dataset.action;
+    if (a === 'done') { closeKeyboard(); name.blur(); return; }
+    if (a === 'shift') { shift = !shift; drawKeys(); return; }
+    if (a === 'lang') { commit(); lang = lang === 'ko' ? 'en' : 'ko'; shift = false; drawKeys(); render(); return; }
+    if (a === 'back') backspace();
+    else if (a === 'space') { commit(); if (!full()) done += ' '; }
+    else if (a.startsWith('char:')) {
+      const ch = a.slice(5);
+      if (lang === 'ko') typeJamo(ch);
+      else { commit(); if (!full()) done += ch; }
+      if (shift) { shift = false; drawKeys(); }
+    }
+    render();
+  });
+  name.addEventListener('focus', openKeyboard);
+  name.addEventListener('pointerdown', openKeyboard);
+  // 실물 키보드로 직접 친 경우에도 화면 키보드 상태를 맞춤
+  name.addEventListener('input', () => { done = name.value; cur = null; });
+  page.addEventListener('pointerdown', e => {
+    if (kbd.hidden || kbd.contains(e.target) || e.target === name) return;
+    closeKeyboard();
+  });
+
   function certificateImage(person) {
     const canvas = document.createElement('canvas');
     canvas.width = 2485;
@@ -284,12 +431,14 @@ window.installCertificateEditor = function installCertificateEditor(app, canIssu
   panel.querySelector('[data-certificate-print]').addEventListener('click', () => output(true));
   window.addEventListener('pagehide', stopCamera);
   return {
-    leave: closeShoot,
+    leave() { closeShoot(); closeKeyboard(); },
     reset() {
       hasPhoto = false;
       closeShoot();
+      closeKeyboard();
       photo.getContext('2d').clearRect(0, 0, photo.width, photo.height);
       name.value = '';
+      done = ''; cur = null;
       status.textContent = '사진은 이 기기에서만 사용돼요.';
     }
   };

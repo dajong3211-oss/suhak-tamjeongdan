@@ -177,3 +177,44 @@
   font-size: 15px;
 }
 .certificate-print-frame { position: fixed; width: 1px; height: 1px; border: 0; opacity: 0; pointer-events: none; }
+
+/* ===== 화면 키보드 ===== */
+.certificate-keyboard {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  z-index: 15;
+  width: 760px;
+  margin-left: -380px;
+  padding: 12px 12px 10px;
+  box-sizing: border-box;
+  border: 4px solid #271b1a;
+  border-radius: 18px;
+  background: #4a2f20;
+  box-shadow: 0 -6px 0 rgba(0, 0, 0, .18), 0 18px 34px rgba(0, 0, 0, .4);
+  animation: kbdUp .28s cubic-bezier(.3, 1.2, .5, 1) both;
+}
+.certificate-keyboard[hidden] { display: none; }
+@keyframes kbdUp { from { transform: translateY(40px); opacity: 0; } }
+.kbd-row { display: flex; justify-content: center; gap: 6px; margin-bottom: 6px; }
+.kbd-row:last-child { margin-bottom: 0; }
+.certificate-editor .kbd-key {
+  flex: 0 0 64px;
+  height: 52px;
+  padding: 0;
+  border: 3px solid #271b1a;
+  border-radius: 10px;
+  background: #fff6dc;
+  color: #271b1a;
+  font: 800 24px Pretendard, "Malgun Gothic", sans-serif;
+  box-shadow: 0 4px 0 #271b1a;
+  touch-action: manipulation;
+}
+.certificate-editor .kbd-key:active { transform: translateY(3px); box-shadow: 0 1px 0 #271b1a; background: #f9d931; }
+.certificate-editor .kbd-key.kbd-wide { flex-basis: 96px; font-size: 22px; background: #e7cf9c; }
+.certificate-editor .kbd-key.is-on { background: #f9d931; }
+.certificate-editor .kbd-key.kbd-dark { background: #e7cf9c; font-size: 19px; }
+.certificate-editor .kbd-key.kbd-space { flex-basis: 360px; font-size: 18px; }
+.certificate-editor .kbd-key.kbd-done { flex-basis: 150px; font-size: 20px; background: #f9d931; }
+/* 입력 중에는 이름 칸을 강조 */
+.certificate-editor.is-typing .certificate-name input { outline: 4px solid #f9d931; outline-offset: 2px; background: #fff; }
