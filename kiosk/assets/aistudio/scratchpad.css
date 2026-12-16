@@ -1,0 +1,104 @@
+.scratch-toolbar button {
+  border: 3px solid #472e22;
+  border-radius: 999px;
+  background: #ffda61;
+  color: #2c1b13;
+  font: 800 26px/1.15 Pretendard, sans-serif;
+  padding: 12px 24px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #321d15;
+}
+.scratch-toggle {
+  position: absolute;
+  left: 138px;
+  bottom: 28px;
+  z-index: 33;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 58px;
+  padding: 3px 8px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: 700 22px/1.12 Pretendard, sans-serif;
+  text-align: left;
+  text-shadow: 0 1px 4px #20140e, 0 0 7px #20140e;
+  cursor: pointer;
+}
+.scratch-toggle-icon {
+  display: grid;
+  place-items: center;
+  width: 41px;
+  height: 41px;
+  border: 2px solid #e9c78e;
+  border-radius: 50%;
+  background: #34241b;
+  color: #ffe0a3;
+  font-size: 28px;
+}
+.scratch-toggle small { display: block; margin-top: 3px; font-size: 17px; }
+.scratch-toggle:hover, .scratch-toggle:focus-visible { text-decoration: underline; }
+.scratch-toggle[hidden], .scratch-toggle[aria-expanded="true"], .scratch-layer[hidden] { display: none; }
+.scratch-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+}
+.scratch-layer canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#kiosk-stage.scratch-open { touch-action: none; }
+.scratch-toolbar {
+  position: absolute;
+  bottom: 28px;
+  left: 138px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  width: max-content;
+  max-width: 420px;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border: 2px solid #80634d;
+  border-radius: 22px;
+  background: #2c1b16;
+  color: #fff0cb;
+  pointer-events: auto;
+  font: 750 22px Pretendard, sans-serif;
+}
+.scratch-toolbar span { flex-basis: 100%; }
+.scratch-toolbar button { font-size: 20px; padding: 8px 12px; }
+.qr-live {
+  position: absolute;
+  z-index: 15;
+  left: 17.5%;
+  top: 39.5%;
+  width: 22%;
+  height: 38.5%;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border-radius: 20px;
+  color: #422a21;
+  padding: 10px;
+  text-align: center;
+  font: 800 30px/1.35 Pretendard, sans-serif;
+}
+.qr-live img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+.qr-live img[hidden], .qr-live span[hidden] { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .scratch-toolbar { animation: detective-tools-in 220ms ease-out both; }
+  .scratch-toolbar button:active {
+    transform: translateY(4px);
+    box-shadow: none;
+  }
+}
+@keyframes detective-tools-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

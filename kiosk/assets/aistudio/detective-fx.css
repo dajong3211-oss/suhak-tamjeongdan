@@ -1,0 +1,881 @@
+/* 글꼴을 키오스크 안에 함께 넣어, 어느 컴퓨터·브라우저에서도 디자인 그림과 같은 글꼴로 보이게 */
+@font-face { font-family: 'Pretendard'; src: url('PretendardVariable.woff2') format('woff2-variations'), url('PretendardVariable.woff2') format('woff2'); font-weight: 45 920; font-style: normal; font-display: block; }
+/* 수학 탐정단 — 탐정 컨셉 화면 연출 (detective-fx.js와 함께 사용)
+   모든 레이어는 #kiosk-stage(1920×1080) 안에 놓여 무대와 함께 크기가 조절됩니다. */
+
+.dfx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* 떠다니는 먼지 — 손전등 불빛 속 분위기 */
+.dfx-dust { z-index: 60; opacity: .9; }
+
+/* 손전등 원형 전환: 누른 자리에서 빛이 번지며 새 화면이 드러남 */
+.dfx-iris {
+  z-index: 90;
+  background: rgba(18, 11, 8, .6);
+  -webkit-mask: radial-gradient(circle at var(--dfx-x, 960px) var(--dfx-y, 540px),
+    transparent 0 var(--dfx-r, 0px), rgba(0,0,0,.55) calc(var(--dfx-r, 0px) + 26px), #000 calc(var(--dfx-r, 0px) + 70px));
+          mask: radial-gradient(circle at var(--dfx-x, 960px) var(--dfx-y, 540px),
+    transparent 0 var(--dfx-r, 0px), rgba(0,0,0,.55) calc(var(--dfx-r, 0px) + 26px), #000 calc(var(--dfx-r, 0px) + 70px));
+}
+.dfx-iris::after {
+  /* 빛 가장자리의 따뜻한 테두리 */
+  position: absolute;
+  left: calc(var(--dfx-x, 960px) - var(--dfx-r, 0px) - 40px);
+  top: calc(var(--dfx-y, 540px) - var(--dfx-r, 0px) - 40px);
+  width: calc((var(--dfx-r, 0px) + 40px) * 2);
+  height: calc((var(--dfx-r, 0px) + 40px) * 2);
+  border-radius: 50%;
+  box-shadow: inset 0 0 60px 18px rgba(255, 214, 120, .28);
+  content: "";
+}
+
+/* 단서 수색 스포트라이트: 카드를 하나씩 비춤 */
+.dfx-spot {
+  z-index: 88;
+  background: rgba(14, 8, 5, .62);
+  -webkit-mask: radial-gradient(ellipse var(--dfx-rx, 300px) var(--dfx-ry, 360px) at var(--dfx-x, 960px) var(--dfx-y, 540px),
+    transparent 0 62%, #000 100%);
+          mask: radial-gradient(ellipse var(--dfx-rx, 300px) var(--dfx-ry, 360px) at var(--dfx-x, 960px) var(--dfx-y, 540px),
+    transparent 0 62%, #000 100%);
+  transition: opacity .35s ease;
+}
+.dfx-spot.is-off { opacity: 0; }
+@property --dfx-x { syntax: "<length>"; inherits: false; initial-value: 960px; }
+@property --dfx-y { syntax: "<length>"; inherits: false; initial-value: 540px; }
+@property --dfx-rx { syntax: "<length>"; inherits: false; initial-value: 300px; }
+@property --dfx-ry { syntax: "<length>"; inherits: false; initial-value: 360px; }
+/* 난이도 카드를 고를 때: 불빛이 카드로 부드럽게 옮겨 가며 좁혀짐 */
+.dfx-spot.is-focus {
+  transition: opacity .25s ease, --dfx-x .3s cubic-bezier(.3,.8,.3,1), --dfx-y .3s cubic-bezier(.3,.8,.3,1),
+    --dfx-rx .34s cubic-bezier(.3,.8,.3,1), --dfx-ry .34s cubic-bezier(.3,.8,.3,1);
+}
+
+/* 터치 돋보기 링 */
+.dfx-lens {
+  position: absolute;
+  z-index: 92;
+  width: 116px;
+  height: 116px;
+  margin: -58px 0 0 -58px;
+  border: 7px solid #f9d931;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #2a140a, inset 0 0 0 3px #2a140a, inset 0 0 26px rgba(255, 244, 205, .55);
+  pointer-events: none;
+}
+.dfx-lens::after {
+  position: absolute;
+  right: -34px;
+  bottom: -14px;
+  width: 44px;
+  height: 14px;
+  border: 3px solid #2a140a;
+  border-radius: 8px;
+  background: #8a5a2b;
+  transform: rotate(45deg);
+  content: "";
+}
+
+/* 도장 */
+.dfx-stamp {
+  position: absolute;
+  z-index: 94;
+  padding: 10px 30px 14px;
+  border: 9px solid currentColor;
+  border-radius: 18px;
+  color: #f9d931;
+  font: 800 86px/1 'Playfair Display', 'Jua', serif;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 3px 0 #2a140a;
+  box-shadow: 0 3px 0 #2a140a, inset 0 3px 0 #2a140a;
+  /* 잉크가 덜 묻은 듯한 거친 질감 */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='r'%3E%3CfeTurbulence baseFrequency='.06' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E");
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='r'%3E%3CfeTurbulence baseFrequency='.06' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E");
+}
+.dfx-stamp.is-small { font-size: 58px; border-width: 7px; padding: 6px 22px 10px; }
+.dfx-stamp.is-pink { color: #ff9ce3; }
+
+/* 오답 경고등: 화면 가장자리가 붉게 한 번 깜빡임 */
+.dfx-alarm {
+  z-index: 89;
+  box-shadow: inset 0 0 160px 40px rgba(255, 70, 70, .5);
+  opacity: 0;
+}
+
+/* 사건 해결 종이 조각 */
+.dfx-paper {
+  position: absolute;
+  z-index: 93;
+  top: -40px;
+  border: 2px solid #2a140a;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dfx-layer, .dfx-lens, .dfx-stamp, .dfx-paper { display: none !important; }
+}
+
+/* ===================== 표지 ===================== */
+
+/* 표지 첫 등장: 어둠 속 손전등이 로고 → 시작 버튼을 비춘 뒤 불이 켜짐 */
+.dfx-cover-dark {
+  z-index: 89;
+  background: #0f0906;
+  -webkit-mask: radial-gradient(ellipse var(--dfx-rx, 160px) var(--dfx-ry, 160px) at var(--dfx-x, -200px) var(--dfx-y, 900px),
+    transparent 0 55%, rgba(0,0,0,.6) 80%, #000 100%);
+          mask: radial-gradient(ellipse var(--dfx-rx, 160px) var(--dfx-ry, 160px) at var(--dfx-x, -200px) var(--dfx-y, 900px),
+    transparent 0 55%, rgba(0,0,0,.6) 80%, #000 100%);
+}
+
+/* 로고 속 돋보기 렌즈에 반짝이는 빛 */
+.dfx-cover-glint {
+  position: absolute;
+  z-index: 2;
+  left: 1366px;
+  top: 376px;
+  width: 118px;
+  height: 118px;
+  overflow: hidden;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.dfx-cover-glint::after {
+  position: absolute;
+  inset: -40% auto -40% -60%;
+  width: 46%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.85) 45%, rgba(255,255,255,.95) 50%, transparent);
+  transform: rotate(28deg) translateX(-120%);
+  animation: dfx-glint 5.2s ease-in-out 1.8s infinite;
+  content: "";
+}
+@keyframes dfx-glint {
+  0%, 62% { transform: rotate(28deg) translateX(-120%); }
+  80%, 100% { transform: rotate(28deg) translateX(560%); }
+}
+
+/* 돋보기 시범: 탐정의 돋보기가 나와 표지를 2배로 확대해 보며 숨은 단서 자리를 지나감 */
+.dfx-ghost-lens {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  top: 0;
+  width: 180px;
+  height: 180px;
+  margin: -90px 0 0 -90px;
+  border: 7px solid #e6b858;
+  border-radius: 50%;
+  background: #f3ede1 url("current/start.png") no-repeat;
+  background-origin: border-box;
+  background-size: 3840px 2160px;
+  box-shadow: 0 0 0 4px #332016, 0 12px 22px rgba(44,27,23,.35);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, background-position;
+}
+.dfx-ghost-lens::before {
+  /* 유리 반사광 */
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.6) 0 9%, rgba(255,255,255,0) 26%);
+  box-shadow: inset 0 0 0 3px #332016, inset 0 -10px 24px rgba(60,35,15,.18);
+  content: "";
+}
+.dfx-ghost-lens::after {
+  /* 손잡이 */
+  position: absolute;
+  right: -50px;
+  bottom: -26px;
+  width: 70px;
+  height: 22px;
+  border: 4px solid #332016;
+  border-radius: 11px;
+  background: #8a5a2b;
+  transform: rotate(45deg);
+  content: "";
+}
+.dfx-twinkle {
+  position: absolute;
+  z-index: 6;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  pointer-events: none;
+}
+.dfx-twinkle svg { display: block; width: 100%; height: 100%; }
+
+/* 시작하기 버튼: 빛이 스치고 고리가 퍼짐 */
+@media (prefers-reduced-motion: no-preference) {
+  #kiosk-stage #page-splash.is-active #btn-splash-start {
+    overflow: hidden;
+    /* 버튼 주변이 노랗게 번지지 않도록 바깥 고리는 쓰지 않음 */
+  }
+  #kiosk-stage #page-splash.is-active #btn-splash-start::after {
+    position: absolute;
+    top: -20%;
+    bottom: -20%;
+    left: 0;
+    width: 22%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent);
+    transform: skewX(-22deg) translateX(-160%);
+    animation: dfx-start-shine 3.6s ease-in-out 2.4s infinite;
+    pointer-events: none;
+    content: "";
+  }
+}
+@keyframes dfx-start-ring {
+  0% { box-shadow: 0 0 0 0 rgba(255, 206, 0, .75); }
+  70%, 100% { box-shadow: 0 0 0 26px rgba(255, 206, 0, 0); }
+}
+@keyframes dfx-start-shine {
+  0%, 55% { transform: skewX(-22deg) translateX(-160%); }
+  85%, 100% { transform: skewX(-22deg) translateX(560%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dfx-cover-dark, .dfx-cover-glint, .dfx-ghost-lens, .dfx-twinkle { display: none !important; }
+}
+
+/* ===================== 난이도 선택: 확실한 하이라이트 ===================== */
+.dfx-spot.is-strong { background: rgba(10, 6, 4, .55); }
+.dfx-card-light {
+  position: absolute;
+  z-index: 89;
+  pointer-events: none;
+  opacity: 0;
+}
+/* 위에서 내리쬐는 조명: 화면 꼭대기에서 카드 윗부분까지 부드럽게 퍼짐 */
+.dfx-card-light .beam {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  background: linear-gradient(180deg, rgba(255, 230, 160, 0), rgba(255, 226, 140, .1) 70%, rgba(255, 226, 140, 0));
+  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+  filter: blur(14px);
+  mix-blend-mode: screen;
+}
+/* 금색 테두리 빛 (은은하게) */
+.dfx-card-light .frame {
+  position: absolute;
+  inset: 0;
+  border: 4px solid #ffd54a;
+  border-radius: 26px;
+  box-shadow: 0 0 0 2px #2a140a, 0 0 18px 4px rgba(255, 205, 60, .45);
+  animation: dfx-frame-pulse 1.2s ease-in-out infinite alternate;
+}
+.dfx-card-light .warm { display: none; }
+/* 노란 테두리 선과 노란 반짝임 파티클은 쓰지 않음 */
+.dfx-card-light .frame,
+.dfx-card-light .spark { display: none; }
+/* 원래 사이트의 사건 카드 누를 때 노란 불꽃도 끔 */
+.clue-mark[data-variant="intro"] { display: none; }
+.dfx-card-light .spark {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  animation: dfx-twinkle-loop 1.4s ease-in-out infinite;
+}
+.dfx-card-light .spark:nth-of-type(n+3) { display: none; }
+.dfx-card-light .spark svg, .dfx-mfx .star svg { display: block; width: 100%; height: 100%; }
+@keyframes dfx-frame-pulse {
+  from { box-shadow: 0 0 0 2px #2a140a, 0 0 12px 2px rgba(255, 205, 60, .35); }
+  to { box-shadow: 0 0 0 2px #2a140a, 0 0 22px 6px rgba(255, 205, 60, .55); }
+}
+
+
+/* ===================== 메뉴(수학 탐정단) 그림 속 오브제 ===================== */
+.dfx-menu-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.dfx-mfx-group { position: absolute; inset: 0; opacity: 0; transition: opacity .15s ease; }
+.dfx-mfx-group.is-on { opacity: 1; }
+.dfx-mfx { position: absolute; pointer-events: none; }
+
+/* 빛 번짐 */
+.dfx-mfx.glow {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 236, 180, var(--a, .55)), rgba(255, 220, 140, 0));
+  mix-blend-mode: screen;
+  animation: dfx-glow var(--d, 3s) ease-in-out var(--delay, 0s) infinite;
+}
+.dfx-mfx.glow.flicker { animation: dfx-flicker var(--d, 4s) steps(1, end) var(--delay, 0s) infinite; }
+@keyframes dfx-glow {
+  0%, 100% { opacity: .35; transform: scale(.92); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+@keyframes dfx-flicker {
+  0%, 18%, 22%, 61%, 64%, 100% { opacity: 1; }
+  20%, 62% { opacity: .45; }
+  40% { opacity: .85; }
+}
+
+/* 아래로 퍼지는 램프 불빛 */
+.dfx-mfx.cone {
+  background: linear-gradient(180deg, rgba(255, 232, 160, .45), rgba(255, 232, 160, 0));
+  clip-path: polygon(35% 0, 65% 0, 100% 100%, 0 100%);
+  mix-blend-mode: screen;
+  animation: dfx-flicker var(--d, 5s) steps(1, end) var(--delay, 0s) infinite;
+}
+
+/* 반짝이는 별 */
+.dfx-mfx.star {
+  width: var(--s, 34px);
+  height: var(--s, 34px);
+  margin: calc(var(--s, 34px) / -2) 0 0 calc(var(--s, 34px) / -2);
+  animation: dfx-twinkle-loop var(--d, 2.4s) ease-in-out var(--delay, 0s) infinite;
+}
+@keyframes dfx-twinkle-loop {
+  0%, 100% { transform: scale(.2) rotate(0deg); opacity: 0; }
+  45% { transform: scale(1) rotate(25deg); opacity: 1; }
+  70% { transform: scale(.7) rotate(40deg); opacity: .8; }
+}
+
+/* 둥근 렌즈 위를 스치는 반사광 */
+.dfx-mfx.shine { border-radius: 50%; overflow: hidden; }
+.dfx-mfx.shine::after {
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: 0;
+  width: 42%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .9), transparent);
+  transform: rotate(25deg) translateX(-180%);
+  animation: dfx-lens-shine var(--d, 4s) ease-in-out var(--delay, 0s) infinite;
+  content: "";
+}
+@keyframes dfx-lens-shine {
+  0%, 60% { transform: rotate(25deg) translateX(-180%); }
+  85%, 100% { transform: rotate(25deg) translateX(380%); }
+}
+
+/* 그림 일부를 그대로 잘라 제자리에서 움직임 (원본을 덮는 범위 안에서만) */
+.dfx-mfx.cut {
+  background-repeat: no-repeat;
+  background-size: 1920px 1080px;
+}
+.dfx-mfx.cut.spin { border-radius: 50%; animation: dfx-wobble var(--d, 6s) ease-in-out var(--delay, 0s) infinite; }
+.dfx-mfx.cut.float {
+  animation: dfx-float var(--d, 3.6s) ease-in-out var(--delay, 0s) infinite;
+  /* 잘라낸 사각형 경계가 보이지 않게 가장자리를 녹임 */
+  -webkit-mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+          mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+}
+@keyframes dfx-wobble {
+  0%, 100% { rotate: -14deg; }
+  50% { rotate: 14deg; }
+}
+@keyframes dfx-float {
+  0%, 100% { translate: 0 0; scale: 1; }
+  50% { translate: 0 -4px; scale: 1.06; }
+}
+
+/* 길 따라 움직이는 표시 */
+.dfx-mfx.walker {
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  border: 4px solid #2a140a;
+  border-radius: 50%;
+  background: #ffcf3a;
+  box-shadow: 0 0 14px 5px rgba(255, 207, 58, .75);
+  offset-rotate: 0deg;
+  animation: dfx-walk var(--d, 6s) ease-in-out var(--delay, 0s) infinite;
+}
+@keyframes dfx-walk {
+  0% { offset-distance: 0%; opacity: 0; }
+  8% { opacity: 1; }
+  88% { offset-distance: 100%; opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+/* X 표시에 퍼지는 고리 */
+.dfx-mfx.ping {
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  border: 5px solid #e2412e;
+  border-radius: 50%;
+  animation: dfx-ping var(--d, 2s) ease-out var(--delay, 0s) infinite;
+}
+@keyframes dfx-ping {
+  0% { transform: scale(.4); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+/* 궤도를 도는 빛 */
+.dfx-mfx.orbit {
+  left: 0;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border-radius: 50%;
+  background: #fff8e0;
+  box-shadow: 0 0 12px 6px rgba(255, 240, 190, .9), 0 0 30px 12px rgba(255, 220, 140, .5);
+  offset-rotate: 0deg;
+  animation: dfx-orbit var(--d, 5s) linear var(--delay, 0s) infinite;
+}
+@keyframes dfx-orbit { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+/* 천천히 도는 빛줄기 */
+.dfx-mfx.rays {
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 240, 200, .26) 0deg 4deg, transparent 4deg 18deg);
+  -webkit-mask: radial-gradient(closest-side, #000 20%, transparent 100%);
+          mask: radial-gradient(closest-side, #000 20%, transparent 100%);
+  mix-blend-mode: screen;
+  animation: dfx-rays var(--d, 30s) linear infinite;
+}
+@keyframes dfx-rays { to { rotate: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dfx-card-light, .dfx-menu-fx { display: none !important; }
+}
+
+/* ===================== 기록 저장 완료 안내 ===================== */
+.dfx-saved {
+  position: absolute;
+  z-index: 95;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  min-width: 620px;
+  padding: 44px 64px 40px;
+  border: 5px solid #2a140a;
+  border-radius: 28px;
+  background: #fff4d2;
+  box-shadow: 0 0 0 8px #f9d931, 0 22px 50px rgba(20, 12, 8, .55);
+  color: #2a140a;
+  text-align: center;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+.dfx-saved svg { width: 96px; height: 96px; }
+.dfx-saved strong { font: 800 54px/1.15 Pretendard, 'Malgun Gothic', sans-serif; }
+.dfx-saved span { font: 700 30px/1.3 Pretendard, 'Malgun Gothic', sans-serif; color: #6b4424; }
+.dfx-saved-dim {
+  position: absolute;
+  z-index: 94;
+  inset: 0;
+  background: rgba(15, 9, 6, .55);
+  pointer-events: none;
+}
+
+/* ===================== 괴도·도적 망토: 그림 속 망토가 물결처럼 살랑임 ===================== */
+/* 원래의 단색 망토 끝 도형(나타났다 사라지며 겹쳐 보이던 것)은 끔 */
+.thief-cape-tip, .bandit-cape-tip { display: none !important; }
+.dfx-cape {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 1920px 1080px;
+  /* 몸에 붙은 쪽(왼쪽)과 가장자리는 서서히 원래 그림으로 이어짐 */
+  -webkit-mask: radial-gradient(ellipse 58% 56% at 62% 52%, #000 58%, transparent 100%);
+          mask: radial-gradient(ellipse 58% 56% at 62% 52%, #000 58%, transparent 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dfx-cape { display: none; }
+}
+
+/* ===================== 버그 수정: 메뉴 그림이 '사라진 수학의 비밀'로 굳는 문제 =====================
+   다른 화면에 다녀오면 탭별 그림(menu-preview-art)이 숨김 상태를 물려받은 채 갱신되지 않아,
+   아래 깔린 기본 그림만 보이던 문제. 메뉴가 켜져 있을 땐 항상 보이도록 직접 지정. */
+#kiosk-stage #page-menu.is-active .menu-preview-art,
+#kiosk-stage #page-menu.is-active .menu-fixed-art,
+#kiosk-stage #page-menu.is-active .dfx-menu-fx { visibility: visible; }
+
+/* ===================== 단서 진행 표시 (모은 단서 n/3) ===================== */
+.dfx-progress {
+  position: absolute;
+  z-index: 30;
+  right: 70px;
+  top: 158px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 20px 0 14px;
+  border: 3px solid #2a140a;
+  border-radius: 9999px;
+  background: #fff1c9;
+  color: #2a140a;
+  font: 800 24px/1 Pretendard, 'Malgun Gothic', sans-serif;
+  box-shadow: 0 4px 0 #2a140a;
+  pointer-events: none;
+}
+.dfx-progress svg { width: 28px; height: 28px; }
+.dfx-progress .dots { display: flex; gap: 6px; margin-left: 2px; }
+.dfx-progress .dots i {
+  width: 14px;
+  height: 14px;
+  border: 2.5px solid #2a140a;
+  border-radius: 50%;
+  background: transparent;
+}
+.dfx-progress .dots i.on { background: #f9d931; }
+
+/* ===================== 자동 처음으로 안내 ===================== */
+.dfx-idle-warn {
+  position: absolute;
+  z-index: 96;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 9, 6, .62);
+}
+.dfx-idle-warn[hidden] { display: none; }
+.dfx-idle-warn .box {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 44px 70px 40px;
+  border: 5px solid #2a140a;
+  border-radius: 28px;
+  background: #fff4d2;
+  box-shadow: 0 0 0 8px #f9d931, 0 22px 50px rgba(20, 12, 8, .55);
+  color: #2a140a;
+  text-align: center;
+}
+.dfx-idle-warn strong { font: 800 46px/1.2 Pretendard, 'Malgun Gothic', sans-serif; }
+.dfx-idle-warn span { font: 700 28px/1.35 Pretendard, 'Malgun Gothic', sans-serif; color: #6b4424; }
+.dfx-idle-warn button {
+  margin-top: 10px;
+  min-width: 280px;
+  height: 86px;
+  border: 4px solid #2a140a;
+  border-radius: 9999px;
+  background: #f9d931;
+  color: #2a140a;
+  font: 800 36px/1 Pretendard, 'Malgun Gothic', sans-serif;
+  cursor: pointer;
+}
+
+/* ===================== 단서 획득 성공 화면: 뒤로 도는 빛 + 반짝임 ===================== */
+.dfx-success-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.dfx-success-fx .rays {
+  position: absolute;
+  left: 640px;
+  top: 90px;
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 226, 140, .2) 0deg 5deg, transparent 5deg 20deg);
+  -webkit-mask: radial-gradient(closest-side, #000 25%, transparent 100%);
+          mask: radial-gradient(closest-side, #000 25%, transparent 100%);
+  mix-blend-mode: screen;
+  animation: dfx-rays 26s linear infinite;
+}
+.dfx-success-fx .star {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  animation: dfx-twinkle-loop 2.4s ease-in-out infinite;
+}
+.dfx-success-fx .star svg { display: block; width: 100%; height: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  .dfx-success-fx { display: none; }
+}
+
+/* ===================== 부드러운 화면 전환 =====================
+   새 화면이 이전 화면 '위로' 서서히 덮이는 방식.
+   이전 화면은 새 화면이 다 나타날 때까지 그대로 있다가 사라지므로,
+   두 화면이 함께 반투명해지며 화면 전체가 어두워지는 순간이 없음. */
+#kiosk-stage .kiosk-page {
+  z-index: 10;
+  transition: opacity 0s linear .45s, visibility 0s linear .45s;
+}
+#kiosk-stage .kiosk-page.is-active {
+  z-index: 11;
+  transition: opacity .45s cubic-bezier(.4, 0, .2, 1), visibility 0s linear 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  #kiosk-stage .kiosk-page,
+  #kiosk-stage .kiosk-page.is-active { transition: opacity .15s ease, visibility 0s; }
+}
+
+/* ===================== 3층·4층 전시 목록: 디자인 그림의 맨 위 띠 ===================== */
+.dfx-floor-strip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  width: 1920px;
+  height: 200px;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 1920px 1080px;
+  pointer-events: none;
+}
+/* 글자로 그린 층 제목은 그림 띠에 같은 제목이 있으므로 숨김 (화면 읽기용으로는 남김) */
+.exhibit-floor-heading.dfx-printed-heading { visibility: hidden; }
+
+/* 메뉴 탭 그림: 미리 겹쳐 둔 4장 중 고른 것만 보임 (바로 바뀜) */
+#kiosk-stage #page-menu .dfx-menu-stack { opacity: 0; }
+#kiosk-stage #page-menu .dfx-menu-stack.is-on { opacity: 1; }
+#kiosk-stage #page-menu .menu-preview-art.dfx-menu-src-hidden { opacity: 0; }
+/* 탭 색은 누르는 순간 바로 바뀌게 (색 페이드 제거, 살짝 커지는 것만 유지) */
+#kiosk-stage #page-menu .menu-tabs .menu-slot-btn { transition: scale 120ms ease; }
+
+/* 난이도(사건) 고르기: 위에서 내려오는 조명은 쓰지 않음 */
+.dfx-card-light .beam { display: none; }
+/* 사건 카드에 찍히는 붉은 인주 도장 */
+.dfx-stamp.is-ink {
+  z-index: 60;
+  color: #b8281f;
+  font: 900 64px/1 'Jua', 'Pretendard', sans-serif;
+  letter-spacing: .06em;
+  border-width: 7px;
+  padding: 12px 28px 10px;
+  background: rgba(255, 243, 222, .92);
+  text-shadow: none;
+  box-shadow: inset 0 0 0 4px rgba(255, 243, 222, .92), inset 0 0 0 7px currentColor;
+  -webkit-mask: none;
+          mask: none;
+  filter: drop-shadow(0 4px 8px rgba(30, 12, 6, .45));
+}
+
+/* 단서 카드 들어 올리기: 버튼 안의 카드 사본 (평소엔 숨김, 누르거나 마우스를 올리면 보임) */
+#kiosk-stage .dfx-lift {
+  position: absolute;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+  visibility: visible !important;
+  opacity: 0;
+  transition: opacity .12s ease;
+  filter: drop-shadow(0 16px 22px rgba(20, 8, 4, .55));
+}
+#kiosk-stage .dfx-lift-art {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+}
+#kiosk-stage :is(.clue-card, .hunter-clue-hotspot):is(:active, .is-pressed) > .dfx-lift { opacity: 1; }
+@media (hover: hover) {
+  #kiosk-stage :is(.clue-card, .hunter-clue-hotspot):hover > .dfx-lift { opacity: 1; }
+}
+#kiosk-stage :is(.clue-card, .hunter-clue-hotspot) > .clue-done-badge { z-index: 2; }
+@media (prefers-reduced-motion: reduce) { #kiosk-stage .dfx-lift { display: none; } }
+
+/* 사건 해결 팝업: 띠·캐릭터·제목 나눈 그림 (연출하는 1.4초 동안만 보임) */
+#kiosk-stage .dfx-end { position: absolute; inset: 0; pointer-events: none; display: none; z-index: 1; }
+#kiosk-stage .dfx-end.is-on { display: block; }
+#kiosk-stage .dfx-end img { position: absolute; max-width: none; }
+#kiosk-stage .dfx-end-char { transform-origin: 50% 90%; }
+#kiosk-stage .dfx-end-band { transform-origin: 50% 50%; }
+#kiosk-stage .dfx-end-flash { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 30% at 50% 54%, #fff6cf, rgba(255, 240, 180, .35) 60%, transparent 80%); opacity: 0; }
+
+/* '빈칸의 숫자를 완성하라' 다음으로 버튼: 아직 못 누를 때 반투명이라 그림에 인쇄된 버튼이 비쳐 글자가 겹쳐 보였음 */
+#kiosk-stage button#btn-p5-next.case-command:disabled { opacity: 1; }
+
+/* 범인 대사 말풍선 (사건 소개 화면): 초상화 왼쪽 위 모서리에 걸쳐 사진 밖으로 튀어나옴 */
+#kiosk-stage .dfx-bubble {
+  position: absolute;
+  left: 60px;
+  top: 222px;
+  z-index: 40;
+  max-width: 900px;
+  padding: 20px 34px 22px;
+  border: 5px solid #2a1c14;
+  border-radius: 30px;
+  background: #fffdf2;
+  color: #2a1c14;
+  font: 800 36px/1.25 Pretendard, 'Malgun Gothic', sans-serif;
+  box-shadow: 0 10px 0 -2px rgba(42, 28, 20, .35), 0 16px 30px rgba(0, 0, 0, .35);
+  transform-origin: 330px 100%;
+  pointer-events: none;
+  white-space: nowrap;
+}
+/* 꼬리: 진한 삼각형(테두리) 위에 밝은 삼각형, 오른쪽 아래 범인 얼굴 쪽 */
+#kiosk-stage .dfx-bubble::before,
+#kiosk-stage .dfx-bubble::after {
+  content: "";
+  position: absolute;
+  left: 300px;
+  width: 58px;
+  height: 52px;
+  clip-path: polygon(0 0, 100% 0, 92% 100%);
+}
+#kiosk-stage .dfx-bubble::before { bottom: -52px; background: #2a1c14; }
+#kiosk-stage .dfx-bubble::after { left: 307px; bottom: -39px; width: 44px; height: 39px; background: #fffdf2; }
+#kiosk-stage .dfx-bubble .who {
+  position: absolute;
+  left: 26px;
+  top: -24px;
+  padding: 4px 16px 6px;
+  border-radius: 14px;
+  background: var(--who);
+  color: #fff;
+  font-size: 24px;
+}
+
+/* 미션 난이도 별 찍기 (사건 소개 화면) */
+#kiosk-stage .dfx-stars { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+#kiosk-stage .dfx-stars .cover { position: absolute; background: rgb(228, 221, 202); }
+#kiosk-stage .dfx-stars .star {
+  position: absolute; background-size: 1920px 1080px; background-repeat: no-repeat; opacity: 0;
+  /* 별 모양으로만 오림 (네모난 종이 배경이 같이 날아오지 않게) */
+  clip-path: polygon(50% 0%, 68% 27%, 100% 32%, 78% 58%, 88% 100%, 50% 86%, 12% 100%, 22% 58%, 0% 32%, 32% 27%);
+}
+
+/* ===================== 수학의 비밀지도: 층 상자를 큰 우표로 ===================== */
+#kiosk-stage .dfx-mapstamp {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+  transition: transform .16s cubic-bezier(.3,1.4,.5,1);
+}
+/* 구멍 뚫린 가장자리 둘레의 진한 외곽선 + 그림자 (지도 위 다른 우표처럼) */
+#kiosk-stage .dfx-mapstamp .body {
+  position: absolute; inset: 0;
+  filter: drop-shadow(2.5px 0 0 #3a2416) drop-shadow(-2.5px 0 0 #3a2416) drop-shadow(0 2.5px 0 #3a2416) drop-shadow(0 -2.5px 0 #3a2416) drop-shadow(0 8px 8px rgba(40, 20, 5, .35));
+}
+#kiosk-stage .dfx-mapstamp.is-hover { transform: translateY(-4px) rotate(-.6deg); }
+#kiosk-stage .dfx-mapstamp.is-pressed { transform: scale(.97); }
+#kiosk-stage .dfx-mapstamp .paper {
+  position: absolute; inset: 0;
+  padding: 10px;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, .55), transparent 60%),
+    #fdf1d8;
+  /* 우표 톱니: 안쪽은 꽉 채우고 둘레만 동그랗게 뚫음 */
+  -webkit-mask: conic-gradient(#000 0 0) content-box, radial-gradient(circle, #0000 6px, #000 6.6px) -10px -10px / 20px 20px round;
+          mask: conic-gradient(#000 0 0) content-box, radial-gradient(circle, #0000 6px, #000 6.6px) -10px -10px / 20px 20px round;
+}
+/* 가운데 창: 원래 그림의 층 그림을 그대로 보여 주고, 액자처럼 테를 두름 */
+#kiosk-stage .dfx-mapstamp .win {
+  position: absolute;
+  background-size: 1920px 1080px;
+  background-repeat: no-repeat;
+  border-radius: 10px;
+  box-shadow: 0 0 0 4px #3a2416, 0 0 0 9px #fdf1d8, 0 0 0 11px rgba(176, 120, 60, .55);
+}
+/* 층 이름표: 밀랍 도장처럼 붉은 표 */
+#kiosk-stage .dfx-mapstamp .tag {
+  position: absolute;
+  width: 206px; height: 86px;
+  margin: -43px 0 0 -103px;
+  display: grid; place-items: center;
+  border: 5px solid #3a2416;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #d9534a, #b93a31);
+  box-shadow: inset 0 0 0 4px #e67b6f, inset 0 0 0 6px #b93a31, inset 0 0 0 8px rgba(255, 220, 200, .55), 0 6px 0 rgba(58, 36, 22, .55);
+  transform: rotate(-2.5deg);
+}
+#kiosk-stage .dfx-mapstamp .tag b {
+  color: #fff6e6;
+  font: 900 46px/1 Pretendard, 'Malgun Gothic', sans-serif;
+  letter-spacing: .02em;
+  text-shadow: 0 3px 0 rgba(90, 20, 15, .55);
+}
+/* 소인: 오른쪽 위 모서리에 둥근 우체국 도장 + 물결선 */
+#kiosk-stage .dfx-mapstamp .post {
+  position: absolute; right: -28px; top: -34px;
+  width: 118px; height: 118px;
+  border: 3px solid rgba(58, 36, 22, .5);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  transform: rotate(14deg);
+}
+#kiosk-stage .dfx-mapstamp .post::before {
+  content: ""; position: absolute; inset: 9px;
+  border: 2px solid rgba(58, 36, 22, .5); border-radius: 50%;
+}
+#kiosk-stage .dfx-mapstamp .post span {
+  color: rgba(58, 36, 22, .62);
+  font: 800 17px/1.15 Pretendard, sans-serif; letter-spacing: .1em;
+  text-align: center;
+  white-space: nowrap;
+}
+#kiosk-stage .dfx-mapstamp .post::after {
+  content: ""; position: absolute; left: -96px; top: 38px; width: 96px; height: 40px;
+  background:
+    radial-gradient(ellipse 14px 7px at 7px 6px, transparent 60%, rgba(58, 36, 22, .5) 62% 78%, transparent 80%) 0 0 / 28px 13px repeat-x,
+    radial-gradient(ellipse 14px 7px at 7px 6px, transparent 60%, rgba(58, 36, 22, .5) 62% 78%, transparent 80%) 0 14px / 28px 13px repeat-x,
+    radial-gradient(ellipse 14px 7px at 7px 6px, transparent 60%, rgba(58, 36, 22, .5) 62% 78%, transparent 80%) 0 28px / 28px 13px repeat-x;
+}
+@media (prefers-reduced-motion: reduce) { #kiosk-stage .dfx-mapstamp { transition: none; } }
+
+/* 층별 전시 목록(HTML로 만든 페이지)의 글자 크기를 그림으로 된 첫 페이지와 같게 */
+#kiosk-stage .exhibit-catalog:not(.exhibit-profile) .exhibit-card-name { font-size: 24px; }
+#kiosk-stage .exhibit-catalog:not(.exhibit-profile) .exhibit-card-summary { font-size: 20px; line-height: 1.55; transform: translateY(-10px); text-wrap: balance; word-break: keep-all; color: #0b0908; }
+#kiosk-stage .exhibit-catalog:not(.exhibit-profile) .exhibit-card-name { text-wrap: balance; word-break: keep-all; font-weight: 760; }
+#kiosk-stage .exhibit-catalog:not(.exhibit-profile) .exhibit-category-heading { font-weight: 820; letter-spacing: .3px; }
+#kiosk-stage .exhibit-catalog:not(.exhibit-profile) .exhibit-detail-button { font-size: 26px; }
+#kiosk-stage .exhibit-catalog:not(.exhibit-profile) .exhibit-category-heading { font-size: 35.4px; transform: translateY(-4px); }
+#kiosk-stage .exhibit-catalog:not(.exhibit-profile) .exhibit-tab { padding-bottom: 1px; font-size: 37.5px; }
+
+/* ===================== 조사를 마친 단서 카드: 흑백 + '조사 완료' 도장 ===================== */
+#kiosk-stage :is(.clue-card, .hunter-clue-hotspot) > .clue-done-badge { display: none !important; }
+#kiosk-stage :is(.clue-card, .hunter-clue-hotspot).is-completed > .dfx-lift { opacity: 1; filter: none; }
+#kiosk-stage :is(.clue-card, .hunter-clue-hotspot).is-completed > .dfx-lift .dfx-lift-art { filter: grayscale(1) brightness(1.03) contrast(.92); }
+#kiosk-stage :is(.clue-card, .hunter-clue-hotspot).is-completed:is(:active, .is-pressed) > .dfx-lift { filter: drop-shadow(0 16px 22px rgba(20, 8, 4, .55)); }
+@media (hover: hover) {
+  #kiosk-stage :is(.clue-card, .hunter-clue-hotspot).is-completed:hover > .dfx-lift { filter: drop-shadow(0 16px 22px rgba(20, 8, 4, .55)); }
+}
+#kiosk-stage .dfx-done-stamp {
+  position: absolute;
+  left: 50%; top: 38%;
+  z-index: 3;
+  padding: 12px 30px 10px;
+  border: 8px solid #b8281f;
+  border-radius: 14px;
+  background: rgba(255, 246, 228, .78);
+  box-shadow: inset 0 0 0 4px rgba(255, 246, 228, .78), inset 0 0 0 7px #b8281f;
+  color: #b8281f;
+  font: 900 62px/1 'Jua', Pretendard, 'Malgun Gothic', sans-serif;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  /* 잉크가 덜 묻은 듯한 거친 질감 */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='r'%3E%3CfeTurbulence baseFrequency='.09' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E");
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='r'%3E%3CfeTurbulence baseFrequency='.09' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E");
+  visibility: visible !important;
+  opacity: 0 !important;
+}
+#kiosk-stage :is(.clue-card, .hunter-clue-hotspot).is-completed > .dfx-done-stamp { opacity: 1 !important; }
+#kiosk-stage .exhibit-catalog:not(.exhibit-profile) > .exhibit-button:not(.exhibit-tab):not(.exhibit-detail-button) { font-size: 30.5px; }
+/* 그림 파일의 크림색 바탕이 판 색에 녹아들게 */
+#kiosk-stage .exhibit-catalog:not(.exhibit-profile) .exhibit-crop img { mix-blend-mode: multiply; }
+
+/* 같은 층의 분류를 바꿀 때는 화면 전환 없이 그 자리에서 바뀜 */
+#kiosk-stage.dfx-instant .kiosk-page,
+#kiosk-stage.dfx-instant .kiosk-page.is-active { transition: none !important; }
+
+/* 지도: 나침반 조각·돋보기 반사광 */
+.dfx-mappiece { position: absolute; z-index: 5; border-radius: 50%; background-repeat: no-repeat; background-size: 1920px 1080px; pointer-events: none; }
+.dfx-maplens { position: absolute; z-index: 5; left: 293px; top: 743px; width: 144px; height: 144px; border-radius: 50%; overflow: hidden; pointer-events: none; }
+.dfx-maplens i { position: absolute; inset: -20px 40px; translate: -150px 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.75) 45%, rgba(255,255,255,.9) 50%, transparent 62%); rotate: 28deg; }
+/* 전시 자세히 보기: 사진 플래시와 증거 꼬리표 */
+.dfx-flash { position: absolute; z-index: 6; background: #fff; border-radius: 14px; opacity: 0; pointer-events: none; }
+.dfx-evidence {
+  position: absolute; z-index: 7; width: 236px; height: 84px; padding: 10px 0 0 46px; box-sizing: border-box;
+  background: #fbf1da; border: 3px solid #2a140a; border-radius: 6px 10px 10px 6px;
+  clip-path: polygon(20px 0, 100% 0, 100% 100%, 20px 100%, 0 50%);
+  box-shadow: 0 6px 0 rgba(0,0,0,.25); transform: rotate(-4deg); pointer-events: none;
+  font-family: 'Courier New', ui-monospace, monospace; color: #b8322a; line-height: 1;
+}
+.dfx-evidence::before { content: ''; position: absolute; left: 22px; top: 50%; width: 13px; height: 13px; margin-top: -6.5px; border-radius: 50%; background: #2a140a; }
+.dfx-evidence small { display: block; font-size: 18px; font-weight: 700; letter-spacing: 4px; }
+.dfx-evidence b { display: block; margin-top: 5px; font-size: 36px; font-weight: 800; letter-spacing: 1px; }
+
+/* 각도 문제: 카메라가 막힌 공유 화면에서 '카메라 없이 풀기' 버튼을 살짝 두드려 알려 줌 */
+#btn-angle-touch.dfx-nudge { animation: dfxNudge 1.6s ease-in-out infinite; }
+@keyframes dfxNudge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }

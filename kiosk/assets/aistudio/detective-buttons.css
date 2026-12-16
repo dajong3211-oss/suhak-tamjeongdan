@@ -1,0 +1,77 @@
+/* Action colors and pill shape follow the Figma Normal_btn component. */
+#kiosk-stage {
+  --command-paper: #f9d931;
+  --command-ink: #3d3d3d;
+  --command-edge: #3d3d3d;
+  --command-shadow: #0006;
+}
+#kiosk-stage button.case-command:not(.reference-hit),
+#kiosk-stage .top-bar #btn-home:not(.is-hidden),
+#kiosk-stage .top-bar #btn-back:not(.is-hidden),
+#kiosk-stage #btn-sound,
+#kiosk-stage #btn-p8-home,
+#kiosk-stage #btn-p8-back {
+  background: var(--command-paper);
+  color: var(--command-ink);
+  border: 5px solid var(--command-edge);
+  border-radius: 999px;
+  box-shadow: 0 3px 5px var(--command-shadow);
+  filter: none;
+  transform: none;
+}
+#kiosk-stage button.case-command:not(.reference-hit) {
+  padding: 0 8px;
+  font: 700 32px/1.15 Pretendard, sans-serif;
+  white-space: nowrap;
+}
+#kiosk-stage button.case-command:not(.reference-hit):disabled {
+  color: #6d6152;
+  background: #bcb09d;
+  cursor: default;
+}
+#kiosk-stage .bandit-arrow-btn.case-command { border-radius: 16px; }
+#kiosk-stage button.case-command:not(.reference-hit) svg {
+  width: 49%;
+  height: 70%;
+  vertical-align: middle;
+}
+
+#kiosk-stage .top-bar #btn-back:not(.is-hidden),
+#kiosk-stage .top-bar #btn-home:not(.is-hidden),
+#kiosk-stage #btn-sound,
+#kiosk-stage #btn-p8-back,
+#kiosk-stage #btn-p8-home {
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  opacity: 1;
+  padding: 0;
+}
+#kiosk-stage .top-bar #btn-back:not(.is-hidden) { left: 73px; top: 67px; }
+#kiosk-stage .top-bar #btn-home:not(.is-hidden) svg,
+#kiosk-stage .top-bar #btn-back:not(.is-hidden) svg,
+#kiosk-stage #btn-p8-back svg,
+#kiosk-stage #btn-p8-home svg { opacity: 1; }
+#kiosk-stage #btn-back svg path { stroke: var(--command-ink); }
+#kiosk-stage :is(#btn-home, #btn-p8-home) .home-svg-path,
+#kiosk-stage #btn-sound .sound-svg-fill { fill: var(--command-ink); }
+#kiosk-stage #btn-sound :is(.sound-svg-stroke, .sound-svg-slash) { stroke: var(--command-ink); }
+
+#angle-camera-video { object-fit: contain; }
+#angle-readout-sub { text-wrap: balance; }
+#angle-readout-sub { word-break: keep-all; }
+
+/* Cover the button printed in the splash artwork before drawing its live control. */
+#page-splash::after {
+  position: absolute;
+  left: 612px;
+  top: 795px;
+  width: 708px;
+  height: 161px;
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(168deg, #f2ecdf 0 73px, #e9dac2 74px 76px, #f2ecdf 77px 130px);
+  clip-path: polygon(0 22%, 7% 0, 94% 0, 100% 22%, 100% 76%, 94% 100%, 7% 100%, 0 76%);
+  content: "";
+}

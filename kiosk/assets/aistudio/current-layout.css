@@ -1,0 +1,86 @@
+[data-current-layout] .fullpage-photo-bg { object-fit: fill; }
+[data-current-layout] .hotspot-zoom-frame { display: none; }
+#page-02 > .page-title, #page-02 > .folder-panel,
+#page-03 > .page-title, #page-03 > .p3-spotlight,
+#page-05 > .page-title { display: none; }
+#page-02 .p2-actions { position: absolute; inset: 0; z-index: 21; pointer-events: none; }
+#page-02 .p2-btn { position: absolute; pointer-events: auto; }
+#page-03 .clue-cards-stage { position: absolute; inset: 0; width: auto; height: auto; transform: none; }
+#page-03 .clue-card { position: absolute; padding: 0; background: transparent; border: 0; box-shadow: none; }
+#page-03 .clue-card > :not(.clue-done-badge) { visibility: hidden; }
+
+
+#page-05 #puzzle-arena {
+  left: 8.45%;
+  top: 29.4%;
+  width: 83.2%;
+  height: 48.3%;
+  border: 0;
+  border-radius: 8px;
+  background: #f2ddc2;
+  box-shadow: none;
+}
+.current-number-prompt {
+  position: absolute;
+  z-index: 15;
+  top: 19.5%;
+  left: 5.8%;
+  padding: 9px 30px;
+  min-width: 34%;
+  color: #35241c;
+  background: #f6e4c7;
+  font-size: 28px;
+  font-weight: 750;
+}
+
+#page-hunter-path-quiz .hunter-answer-box { z-index: 24; }
+
+/* Interaction boxes use the Figma reference frame coordinates. */
+#kiosk-stage #btn-splash-start { left: 614px; top: 791px; width: 706px; height: 160px; right: auto; bottom: auto; }
+#kiosk-stage #btn-menu-featured { left: 761px; top: 232px; width: 981px; height: 669px; right: auto; bottom: auto; }
+#kiosk-stage #card-hunter { left: 162px; top: 220px; width: 488px; height: 722px; right: auto; bottom: auto; }
+#kiosk-stage #card-thief { left: 716px; top: 220px; width: 488px; height: 722px; right: auto; bottom: auto; }
+#kiosk-stage #card-bandit { left: 1272px; top: 220px; width: 488px; height: 722px; right: auto; bottom: auto; }
+#kiosk-stage #btn-other-case { left: 947px; top: 805px; width: 320px; height: 110px; right: auto; bottom: auto; }
+#kiosk-stage #btn-start-case { left: 1284px; top: 805px; width: 320px; height: 110px; right: auto; bottom: auto; }
+#kiosk-stage #btn-hunter-other-case { left: 947px; top: 805px; width: 320px; height: 110px; right: auto; bottom: auto; }
+#kiosk-stage #btn-hunter-start-case { left: 1284px; top: 805px; width: 320px; height: 110px; right: auto; bottom: auto; }
+#kiosk-stage #btn-bandit-other-case { left: 947px; top: 805px; width: 320px; height: 110px; right: auto; bottom: auto; }
+#kiosk-stage #btn-bandit-start-case { left: 1284px; top: 805px; width: 320px; height: 110px; right: auto; bottom: auto; }
+#kiosk-stage #clue-card-1 { left: 102px; top: 246px; width: 531px; height: 598px; right: auto; bottom: auto; }
+#kiosk-stage #clue-card-2 { left: 703px; top: 314px; width: 557px; height: 623px; right: auto; bottom: auto; }
+#kiosk-stage #clue-card-3 { left: 1295px; top: 261px; width: 524px; height: 644px; right: auto; bottom: auto; }
+#kiosk-stage #btn-hint { left: 1714px; top: 176px; width: 160px; height: 80px; right: auto; bottom: auto; }
+#kiosk-stage #btn-loc-hint { left: 1714px; top: 176px; width: 160px; height: 80px; right: auto; bottom: auto; }
+#kiosk-stage #btn-hunter-path-hint { left: 1714px; top: 176px; width: 160px; height: 80px; right: auto; bottom: auto; }
+#kiosk-stage #btn-hunter-route-hint { left: 1714px; top: 176px; width: 160px; height: 80px; right: auto; bottom: auto; }
+#kiosk-stage #btn-hunter-catch-hint { left: 1714px; top: 176px; width: 160px; height: 80px; right: auto; bottom: auto; }
+#kiosk-stage #btn-bandit-route-hint { left: 1714px; top: 176px; width: 160px; height: 80px; right: auto; bottom: auto; }
+#kiosk-stage #btn-bandit-escape-hint { left: 1714px; top: 176px; width: 160px; height: 80px; right: auto; bottom: auto; }
+#kiosk-stage #btn-bandit-catch-hint { left: 1714px; top: 176px; width: 160px; height: 80px; right: auto; bottom: auto; }
+#kiosk-stage #btn-p6-solution { left: 510px; top: 746px; width: 355px; height: 129px; right: auto; bottom: auto; }
+#kiosk-stage #btn-p6-next-clue { left: 911px; top: 746px; width: 440px; height: 129px; right: auto; bottom: auto; }
+/* Interior of the Figma camera box, preserving its baked outer border. */
+#kiosk-stage #angle-camera-stage { left: 912px; top: 246px; width: 824px; height: 650px; right: auto; bottom: auto; border-radius: 21px; }
+#kiosk-stage #btn-bandit-arrow-up { left: 1342px; top: 385px; width: 181px; height: 181px; right: auto; bottom: auto; }
+#kiosk-stage #btn-bandit-arrow-left { left: 1116px; top: 589px; width: 182px; height: 181px; right: auto; bottom: auto; }
+#kiosk-stage #btn-bandit-arrow-down { left: 1342px; top: 589px; width: 181px; height: 181px; right: auto; bottom: auto; }
+#kiosk-stage #btn-bandit-arrow-right { left: 1567px; top: 589px; width: 182px; height: 181px; right: auto; bottom: auto; }
+#kiosk-stage #btn-p5-next { left: 1528px; top: 928px; width: 333px; height: 105px; right: auto; bottom: auto; }
+#kiosk-stage #btn-angle-puzzle-next { left: 1528px; top: 928px; width: 333px; height: 105px; right: auto; bottom: auto; }
+#kiosk-stage #btn-loc-quiz-next { left: 1528px; top: 928px; width: 333px; height: 105px; right: auto; bottom: auto; }
+#kiosk-stage #btn-hunter-path-quiz-next { left: 1528px; top: 928px; width: 333px; height: 105px; right: auto; bottom: auto; }
+#kiosk-stage #btn-hunter-route-quiz-next { left: 1528px; top: 928px; width: 333px; height: 105px; right: auto; bottom: auto; }
+#kiosk-stage #btn-hunter-catch-quiz-next { left: 1528px; top: 928px; width: 333px; height: 105px; right: auto; bottom: auto; }
+#kiosk-stage #btn-bandit-route-quiz-next { left: 1528px; top: 928px; width: 333px; height: 105px; right: auto; bottom: auto; }
+#kiosk-stage #btn-bandit-escape-quiz-next { left: 1528px; top: 928px; width: 333px; height: 105px; right: auto; bottom: auto; }
+#kiosk-stage #btn-bandit-catch-quiz-next { left: 1528px; top: 928px; width: 333px; height: 105px; right: auto; bottom: auto; }
+#kiosk-stage #btn-p7-back { left: 1248px; top: 746px; width: 338px; height: 121px; right: auto; bottom: auto; }
+#kiosk-stage #btn-angle-solution-back { left: 1248px; top: 746px; width: 338px; height: 121px; right: auto; bottom: auto; }
+#kiosk-stage #btn-loc-solution-back { left: 1248px; top: 746px; width: 338px; height: 121px; right: auto; bottom: auto; }
+#kiosk-stage #btn-hunter-route-solution-back { left: 1248px; top: 746px; width: 338px; height: 121px; right: auto; bottom: auto; }
+#kiosk-stage #btn-hunter-path-solution-back { left: 1248px; top: 746px; width: 338px; height: 121px; right: auto; bottom: auto; }
+#kiosk-stage #btn-hunter-catch-solution-back { left: 1248px; top: 746px; width: 338px; height: 121px; right: auto; bottom: auto; }
+#kiosk-stage #btn-bandit-route-solution-back { left: 1248px; top: 746px; width: 338px; height: 121px; right: auto; bottom: auto; }
+#kiosk-stage #btn-bandit-escape-solution-back { left: 1248px; top: 746px; width: 338px; height: 121px; right: auto; bottom: auto; }
+#kiosk-stage #btn-bandit-catch-solution-back { left: 1248px; top: 746px; width: 338px; height: 121px; right: auto; bottom: auto; }

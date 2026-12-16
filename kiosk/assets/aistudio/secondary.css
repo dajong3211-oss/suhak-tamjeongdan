@@ -1,0 +1,347 @@
+.secondary-hotspot, .secondary-action {
+  position: absolute;
+  z-index: 20;
+  cursor: pointer;
+}
+.secondary-hotspot {
+  border: 0;
+  background: transparent;
+  color: transparent;
+}
+
+.secondary-action {
+  border: 3px solid #56371b;
+  border-radius: 20px;
+  background: #f4c966;
+  color: #302016;
+  font: 800 33px Pretendard, sans-serif;
+  box-shadow: 0 6px 0 #422b18;
+}
+.secondary-status {
+  position: absolute;
+  z-index: 15;
+  left: 18%;
+  top: 28%;
+  width: 64%;
+  min-height: 33%;
+  display: grid;
+  place-items: center;
+  padding: 40px;
+  border: 3px solid #9d703c;
+  border-radius: 18px;
+  background: #f6e4bd;
+  color: #38281d;
+  font-size: 42px;
+  font-weight: 800;
+  text-align: center;
+}
+.secondary-page .fullpage-photo-bg { object-fit: fill; }
+
+.exhibit-catalog { background: #271b1a; color: #2a140a; }
+.exhibit-catalog :is(.exhibit-image, .exhibit-crop, .exhibit-button, h1, h2, h3, p) {
+  position: absolute;
+}
+.exhibit-image { pointer-events: none; }
+.exhibit-stripe { transform: rotate(3.44deg); }
+.exhibit-catalog :is(h1, h2, h3, p) {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  text-align: center;
+  word-break: keep-all;
+}
+.exhibit-floor-heading { color: #fff7eb; font-size: 45px; }
+.exhibit-category-heading { font-size: 38px; }
+.exhibit-card-name { font-size: 27px; line-height: 1.2; }
+.exhibit-card-summary { font-size: 23px; line-height: 1.4; }
+.exhibit-crop { overflow: hidden; }
+.exhibit-crop img { display: block; position: absolute; max-width: none; }
+.exhibit-profile-paper {
+  position: absolute;
+  border: 12px solid #2a140a;
+  border-radius: 31px;
+  background: #fdf4e2;
+}
+.exhibit-profile-photo {
+  object-fit: cover;
+  border: 12px solid #2a140a;
+  border-radius: 31px;
+}
+.exhibit-profile-floor { color: #211002; font-size: 42px; font-weight: 800; }
+.exhibit-profile-copy {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 17px;
+}
+.exhibit-profile .exhibit-profile-copy :is(h2, p) {
+  position: static;
+  display: block;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.exhibit-profile-title { font-size: 37px; line-height: 1.25; }
+.exhibit-profile-description { color: #493427; font-size: 28px; line-height: 1.52; }
+.exhibit-profile-main { font-size: 34px; }
+#kiosk-stage:has(.exhibit-profile.is-active) .top-bar #btn-back:not(.is-hidden) {
+  left: 68px;
+  top: 68px;
+}
+.exhibit-button {
+  border: 4px solid #2a140a;
+  border-radius: 999px;
+  background: #f9d931;
+  color: #2a140a;
+  font: 800 32px Pretendard, 'Malgun Gothic', sans-serif;
+  cursor: pointer;
+}
+.exhibit-button:hover { filter: brightness(1.06); }
+.exhibit-tab {
+  border-width: 7px;
+  border-radius: 29px;
+  background: #fdf4e2;
+  font-size: 35px;
+}
+.exhibit-tab[aria-pressed="true"] { background: #f9d931; }
+.exhibit-detail-button {
+  border-color: #e5ad05;
+  background: #fff1b6;
+  font-size: 29px;
+}
+.exhibit-pager {
+  position: absolute;
+  z-index: 24;
+  top: 85.5%;
+  left: 51%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #fff2d3;
+  font: 750 25px Pretendard, sans-serif;
+}
+.exhibit-pager button {
+  min-width: 80px;
+  min-height: 52px;
+  border: 2px solid #be9553;
+  border-radius: 999px;
+  background: #493023;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.exhibit-pager button:disabled { opacity: .5; cursor: default; }
+
+.record-save-page { background: #271b1a; }
+.record-save-heading {
+  position: absolute;
+  inset: 75px 0 auto;
+  margin: 0;
+  text-align: center;
+  color: #fff4dd;
+  font-size: 51px;
+}
+.record-save-panel {
+  position: absolute;
+  inset: 250px 220px 170px;
+  display: grid;
+  grid-template-columns: 370px minmax(0, 1fr);
+  align-items: center;
+  gap: 78px;
+  padding: 64px 76px;
+  border: 3px solid #785537;
+  border-radius: 28px;
+  background: #f3e4c5;
+  color: #38271d;
+}
+.record-save-panel img {
+  display: block;
+  width: 370px;
+  height: 370px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.record-save-copy h2 { margin: 0 0 23px; font-size: 52px; }
+.record-save-copy p {
+  margin: 0;
+  color: #634632;
+  font-size: 33px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.record-save-actions {
+  display: flex;
+  gap: 18px;
+  margin-top: 38px;
+}
+.record-save-actions button {
+  min-height: 76px;
+  padding: 0 26px;
+  border: 3px solid #573b24;
+  border-radius: 999px;
+  background: #f9d931;
+  color: #2a140a;
+  font: 800 30px Pretendard, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.record-save-actions [data-open-records] { background: #fff4dd; }
+.record-save-actions button:hover { background: #ffe88a; }
+#kiosk-stage .record-save-actions button:focus-visible { outline-color: #573b24; }
+
+/* Keep focused controls from scrolling the transformed 16:9 stage. */
+html, body, #kiosk-stage { overflow: clip; }
+
+.floor-dossier {
+  position: absolute;
+  z-index: 15;
+  inset: 18% 17% 17%;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 34px;
+  padding: 70px 65px;
+  background: #f6e4bd;
+  color: #38281d;
+  border: 5px solid #a07741;
+  border-radius: 22px;
+  box-shadow: 0 15px 44px #160e09a8;
+  text-align: center;
+}
+.floor-dossier h2 { font-size: 68px; }
+.floor-dossier strong { color: #4a5541; font-size: 43px; }
+.floor-dossier p { font-size: 33px; line-height: 1.5; }
+
+#secondary-route, #secondary-activity, #secondary-qr {
+  background: radial-gradient(ellipse at top, #563b27, #241915 78%);
+}
+#secondary-route .fullpage-photo-bg,
+#secondary-activity .fullpage-photo-bg,
+#secondary-qr .fullpage-photo-bg { opacity: 0; }
+.secondary-screen-title {
+  position: absolute;
+  z-index: 15;
+  top: 11%;
+  width: 100%;
+  color: #fff2cf;
+  font-size: 53px;
+  text-align: center;
+}
+
+.secondary-record-label {
+  color: #432b20;
+  font: 800 35px Pretendard, sans-serif;
+}
+.current-art-notes {
+  position: absolute;
+  z-index: 11;
+  inset: 21% 8% 12%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  place-content: center;
+}
+.current-art-notes > div {
+  aspect-ratio: 1;
+  margin-inline: -10px;
+  background: #f8eac8;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  padding: 66px;
+  color: #342318;
+  text-align: center;
+}
+.current-art-notes > div:nth-child(2) { background: #f8d887; }
+.current-art-notes h3 { font-size: 37px; }
+.current-art-notes p { font-size: 25px; line-height: 1.45; }
+
+#kiosk-stage .secondary-action[hidden] { display: none; }
+
+/* Swap full-screen reference art immediately so outgoing controls never overlap it. */
+.kiosk-page.secondary-page { transition: none; }
+
+.related-exhibit-pager {
+  position: absolute;
+  z-index: 25;
+  left: 29.5%;
+  bottom: 4%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 14px;
+  border: 1px solid #796257;
+  border-radius: 999px;
+  background: #2b1c16;
+  color: #fff1d7;
+  font: 700 24px Pretendard, sans-serif;
+}
+.related-exhibit-pager button {
+  width: 55px;
+  height: 49px;
+  border: 0;
+  border-radius: 999px;
+  background: #503a2d;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.record-card-list {
+  position: absolute;
+  z-index: 20;
+  top: 44%;
+  left: 17%;
+  right: 14%;
+  height: 32%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+}
+.record-card {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 11px;
+  border: 5px solid #451d0b;
+  border-radius: 37px;
+  background: #fff0d3;
+  box-shadow: 0 12px 0 #b86f41;
+  color: #432b20;
+  font: 800 44px/1.2 Pretendard, sans-serif;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+.record-card img { width: 230px; height: 150px; object-fit: contain; }
+.record-card:hover { background: #ffe3a1; }
+.record-card:active, .record-card.is-pressed {
+  background: #ffd66b;
+
+}
+.principle-read-status {
+  position: absolute;
+  z-index: 21;
+  left: 50%;
+  top: 90%;
+  transform: translate(-50%, -50%);
+  padding: 10px 22px;
+  border: 2px solid #8b6a44;
+  border-radius: 999px;
+  background: #f8ead2;
+  color: #3a271c;
+  font: 800 26px Pretendard, sans-serif;
+  white-space: nowrap;
+}
+
+.record-title-art, .record-lantern-art {
+  position: absolute;
+  z-index: 19;
+  object-fit: contain;
+  pointer-events: none;
+}
+.record-title-art { left: 23.96%; top: 8.14%; width: 52.58%; height: 31.1%; }
+.record-lantern-art { left: 82.17%; top: 58.57%; width: 20.2%; height: 32.4%; }

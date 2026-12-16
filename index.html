@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수학 탐정단 키오스크 모션 작업 소개</title>
+<meta name="claude:search" content="부산수학문화관 수학 탐정단 키오스크에 탐정 컨셉 모션을 더한 작업을 소개하는 페이지입니다. 위에서 키오스크를 직접 체험하고, 아래에서 표지 손전등 등장, 정답 도장, 망토 물결 같은 모션을 짧은 영상으로 보고, 처음 이용자도 막힘없이 쓸 수 있게 고친 부분과 작업 원칙을 읽을 수 있습니다. 어두운 갈색 바탕에 크림색과 노란색을 쓴 탐정 수첩 느낌의 소개 사이트입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#231816;--bg2:#2f211d;--card:#382822;--ink:#f6ead2;--soft:#cdb99a;--cream:#fff1c9;--yellow:#f9d931;--line:#4a372f;--red:#e2412e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jua,Pretendard,sans-serif;font-weight:400;line-height:1.15;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(35,24,22,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Jua,sans-serif;font-size:21px;text-decoration:none;white-space:nowrap}
+.brand svg{width:28px;height:28px}
+.nav{display:flex;gap:6px;margin-left:auto;overflow-x:auto}
+.nav a{flex:none;padding:8px 12px;border-radius:999px;color:var(--soft);font-size:15px;text-decoration:none}
+.nav a:hover,.nav a:focus-visible{background:var(--bg2);color:var(--cream);outline:none}
+@media(max-width:640px){.brand span{display:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="9" fill="#fff1c9" stroke="#f9d931" stroke-width="3.5"/><path d="m20 20 8 8" stroke="#f9d931" stroke-width="4.5" stroke-linecap="round"/></svg><span>수학 탐정단 모션 작업</span></a>
+    <nav class="nav" aria-label="페이지 안 이동">
+      <a href="#demo">체험하기</a><a href="#motion">모션</a><a href="#ease">이용 편의</a><a href="#rules">작업 원칙</a><a href="#check">검증</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{padding:44px 0 30px;background:radial-gradient(ellipse 70% 60% at 70% 0,rgba(249,217,49,.09),transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:36px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:6px 14px;border-radius:999px;background:var(--bg2);color:var(--soft);font-size:14px}
+.hero h1{font-size:clamp(34px,4.4vw,52px);color:var(--cream)}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.lead{margin:16px 0 22px;color:var(--soft);font-size:17px;max-width:34em}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{padding:14px 14px 12px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.stat b{display:block;font-family:Jua,sans-serif;font-size:32px;line-height:1;color:var(--yellow)}
+.stat span{font-size:13px;color:var(--soft)}
+.screen{position:relative;border-radius:18px;background:#120c0a;border:6px solid #120c0a;box-shadow:0 0 0 2px var(--line),0 24px 60px rgba(0,0,0,.45)}
+.screen iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#271b1a}
+.screen-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap}
+.screen-bar p{margin:0;color:var(--soft);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:3px solid #2a140a;border-radius:999px;background:var(--yellow);color:#2a140a;font:800 16px/1 Pretendard,sans-serif;text-decoration:none;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--cream);border-color:var(--line)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero{padding-top:28px}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">부산수학문화관 · 55인치 키오스크</span>
+      <h1>수학 탐정단을<br><em>탐정처럼</em> 움직이게</h1>
+      <p class="lead">정적인 키오스크 화면에 손전등·돋보기·도장 같은 탐정 연출을 더하고, 처음 온 관람객도 끝까지 막힘없이 사건을 해결할 수 있게 다듬었습니다.</p>
+      <div class="stats">
+        <div class="stat"><b>19</b><span>탐정 컨셉 모션</span></div>
+        <div class="stat"><b>3</b><span>막히던 곳 해소</span></div>
+        <div class="stat"><b>3/3</b><span>사건 완주 확인</span></div>
+      </div>
+    </div>
+    <div id="demo">
+      <div class="screen" id="screen">
+        <iframe src="kiosk/index.html" title="수학 탐정단 키오스크 체험" loading="eager" allow="camera; fullscreen"></iframe>
+      </div>
+      <div class="screen-bar">
+        <p>화면을 눌러 직접 체험해 보세요. '시작하기'부터 시작합니다.</p>
+        <button class="btn" type="button" id="full">크게 보기</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec{padding:56px 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:end;margin-bottom:28px}
+.sec-head h2{font-size:clamp(30px,3.4vw,42px);color:var(--cream)}
+.sec-head p{margin:0;color:var(--soft)}
+.tag{display:inline-block;margin-bottom:10px;color:var(--yellow);font-size:14px;font-weight:700}
+@media(max-width:800px){.sec-head{grid-template-columns:1fr}}
+.motions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.m{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.m video{display:block;width:100%;aspect-ratio:16/9;background:#120c0a;object-fit:cover}
+.m div{padding:16px 18px 18px}
+.m small{color:var(--yellow);font-size:13px;font-weight:700}
+.m h3{margin:4px 0 6px;font-size:23px;color:var(--cream)}
+.m p{margin:0;color:var(--soft);font-size:15px}
+.m.wide{grid-column:span 2}
+.m.full{grid-column:1/-1;flex-direction:row}
+.m.full video{width:62%;flex:none}
+.m.full div{align-self:center;padding:24px 28px}
+@media(max-width:980px){.motions{grid-template-columns:repeat(2,minmax(0,1fr))}.m.wide{grid-column:span 2}}
+@media(max-width:620px){.motions{grid-template-columns:1fr}.m.wide{grid-column:auto}.m.full{flex-direction:column}.m.full video{width:100%}}
+.more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.more li{list-style:none;padding:14px 16px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:15px;color:var(--soft)}
+.more b{display:block;color:var(--cream);font-size:16px;margin-bottom:2px}
+.more ul{display:contents}
+@media(max-width:900px){.more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="sec" id="motion">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="tag">MOTION</span><h2>단서를 찾고, 사건을 해결하는 흐름을 따라 움직입니다</h2></div>
+      <p>모든 연출은 기존 화면을 바꾸지 않고 위에 덧입혔습니다. 영상은 실제 키오스크 화면을 그대로 녹화한 것입니다.</p>
+    </div>
+    <div class="motions" id="motion-grid"></div>
+    <ul class="more">
+      <li><b>손전등 속 먼지</b>모든 화면에 은은하게 떠다니는 빛 입자</li>
+      <li><b>터치 돋보기</b>누른 자리에 돋보기 링이 나타났다 사라짐</li>
+      <li><b>힌트 빛 고리</b>10초 동안 손대지 않으면 힌트 버튼 둘레가 빛남</li>
+      <li><b>성공 화면 빛줄기</b>단서를 얻으면 캐릭터 뒤로 빛이 천천히 돎</li>
+      <li><b>단서 카드 들어올리기</b>단서 카드를 누르면 카드가 살짝 떠오르며 커짐</li>
+      <li><b>탐정 효과음</b>누를 때 '톡', 고를 때 '뾰로롱', 도장은 '쾅'</li>
+      <li><b>버튼 눌림</b>전시 목록 버튼이 눌렸다 튀어 오름</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.ease{display:grid;gap:18px}
+.e{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.e img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#120c0a}
+.e h3{font-size:25px;color:var(--cream);margin-bottom:10px}
+.e .was{margin:0 0 8px;padding-left:12px;border-left:3px solid var(--red);color:var(--soft);font-size:15px}
+.e .now{margin:0;padding-left:12px;border-left:3px solid var(--yellow);font-size:15px}
+.e .now b,.e .was b{display:block;font-size:13px;letter-spacing:.02em}
+.e .was b{color:#ff9a8a}.e .now b{color:var(--yellow)}
+.e:nth-child(even) img{order:2}
+.textonly{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.t{padding:18px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.t h3{font-size:21px;color:var(--cream);margin-bottom:6px}
+.t p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:860px){.e{grid-template-columns:1fr}.e:nth-child(even) img{order:0}.textonly{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="ease">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="tag">FIRST-TIME VISITOR</span><h2>처음 온 관람객도 막힘없이</h2></div>
+      <p>세 사건을 처음 이용하는 사람처럼 직접 눌러 따라가며, 끝까지 갈 수 없거나 헷갈리는 곳을 찾아 고쳤습니다.</p>
+    </div>
+    <div class="ease" id="ease-list"></div>
+    <div class="textonly">
+      <div class="t"><h3>메뉴 그림이 굳던 문제</h3><p>다른 화면에 다녀오면 메뉴 오른쪽 그림이 '사라진 수학의 비밀'로 굳던 문제를 고쳐, 탭마다 맞는 그림이 나옵니다.</p></div>
+      <div class="t"><h3>자동으로 처음 화면</h3><p>2분 동안 아무도 만지지 않으면 10초 안내 뒤 표지로 돌아가 다음 관람객이 처음부터 시작합니다. 카메라 문제 중에는 작동하지 않습니다.</p></div>
+      <div class="t"><h3>부드러운 화면 전환</h3><p>새 화면이 이전 화면 위로 0.45초 동안 덮이며 바뀝니다. 화면이 어두워지거나 깜빡이는 순간이 없습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:r}
+.r{padding:22px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.r svg{width:40px;height:40px;margin-bottom:12px}
+.r h3{font-size:21px;color:var(--cream);margin-bottom:8px}
+.r p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:980px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rules{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="rules">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="tag">PRINCIPLES</span><h2>움직이되, 어지럽지 않게</h2></div>
+      <p>디자인 그림 위에 실제 버튼을 겹쳐 둔 화면이 많은 키오스크라, 몇 가지 원칙을 정하고 지켰습니다.</p>
+    </div>
+    <div class="rules">
+      <div class="r"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="8" width="30" height="22" rx="4" fill="none" stroke="#f9d931" stroke-width="3"/><rect x="11" y="14" width="18" height="10" rx="3" fill="#f9d931"/></svg><h3>겹친 버튼은 함께</h3><p>그림 위에 겹친 버튼만 따로 흔들면 두 개로 보입니다. 흔들림·확대는 화면 전체에 줍니다.</p></div>
+      <div class="r"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="none" stroke="#f9d931" stroke-width="3.5"/><path d="m25 25 9 9" stroke="#f9d931" stroke-width="4.5" stroke-linecap="round"/></svg><h3>탐정 이미지로 통일</h3><p>손전등, 돋보기, 단서, 도장. 모든 연출이 '수학 탐정단' 이야기를 돕도록 골랐습니다.</p></div>
+      <div class="r"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 26c6-10 18-10 24 0" fill="none" stroke="#f9d931" stroke-width="3.5" stroke-linecap="round"/><circle cx="20" cy="27" r="3.5" fill="#f9d931"/></svg><h3>피로하지 않게</h3><p>강한 번쩍임, 노란 테두리, 빠른 깜빡임은 빼고, 전환은 천천히 덮이도록 했습니다.</p></div>
+      <div class="r"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 8h14l6 6v18H10z" fill="none" stroke="#f9d931" stroke-width="3" stroke-linejoin="round"/><path d="M15 20h10M15 26h7" stroke="#f9d931" stroke-width="3" stroke-linecap="round"/></svg><h3>기존 코드는 그대로</h3><p>연출은 파일 두 개에 모았고, 기존 동작을 바꾸지 않고 감싸서 덧붙였습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.check{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px 16px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.steps i{width:12px;height:12px;border-radius:50%;background:var(--yellow)}
+.steps span{color:var(--cream)}
+.steps em{font-style:normal;color:var(--yellow);font-weight:800;font-size:14px}
+.files{padding:22px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.files h3{font-size:22px;color:var(--cream);margin-bottom:12px}
+.files code{font:600 14px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--cream)}
+.files dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0}
+.files dt{white-space:nowrap}
+.files dd{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:860px){.check{grid-template-columns:1fr}.files dl{grid-template-columns:1fr}.files dd{margin-bottom:6px}}
+</style>
+<section class="sec" id="check">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="tag">VERIFIED</span><h2>실제로 눌러서 확인했습니다</h2></div>
+      <p>수정할 때마다 브라우저로 키오스크를 띄워 처음부터 끝까지 따라가며 확인했습니다.</p>
+    </div>
+    <div class="check">
+      <ol class="steps">
+        <li><i></i><span>괴도 사건: 3의 배수 → 위치 → 각도(카메라 없이) → 해결 → 기록 저장</span><em>통과</em></li>
+        <li><i></i><span>헌터 사건: 경로 → 확률(분수 카드) → 추격 → 해결 → 기록 저장</span><em>통과</em></li>
+        <li><i></i><span>도적 사건: 미로 → 발자국 → 추격 → 해결</span><em>통과</em></li>
+        <li><i></i><span>메뉴: 홈을 거쳐 네 번 왕복하며 탭 그림 확인</span><em>통과</em></li>
+        <li><i></i><span>비밀지도: 3층·4층, 분류 전환, 전시 상세, 뒤로 가기</span><em>통과</em></li>
+        <li><i></i><span>전체 130개 화면에서 빠진 그림·스크립트 오류</span><em>없음</em></li>
+      </ol>
+      <div class="files">
+        <h3>추가한 파일</h3>
+        <dl>
+          <dt><code>detective-fx.js</code></dt><dd>모든 연출과 동작 연결 (1,606줄)</dd>
+          <dt><code>detective-fx.css</code></dt><dd>연출 스타일과 화면 전환 (877줄)</dd>
+          <dt><code>voice/</code></dt><dd>범인 세 명의 대사 녹음</dd>
+          <dt><code>PretendardVariable.woff2</code></dt><dd>어느 컴퓨터에서도 같은 글꼴로 보이게 함께 넣은 글꼴</dd>
+          <dt><code>메인 HTML</code></dt><dd>두 파일 연결, 글꼴 대기, 카메라 없이 풀기, 분수 카드, 기록 저장 흐름</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{padding:30px 0 40px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <span>부산수학문화관 수학 탐정단 키오스크 · 모션·이용 편의 개선 작업</span>
+    <span>체험 화면은 미리보기용으로 그림 해상도를 줄였습니다</span>
+  </div>
+</footer>
+
+<script>
+{
+  const MOTIONS = [
+    { v: 'cover-intro', where: '표지', t: '손전등이 비추는 첫 장면', d: '어둑한 방에서 탐정의 돋보기에 불이 들어오고, 제목과 시작 버튼을 차례로 비춘 뒤 방 전체가 밝아집니다.', wide: true },
+    { v: 'ghost-lens', where: '표지', t: '돋보기 시범', d: '가만히 있으면 돋보기가 나와 표지를 확대해 보며 숨은 단서 자리에 별을 남깁니다.' },
+    { v: 'menu-objects', where: '메뉴', t: '그림 속 오브제가 살아남', d: '등불과 달이 빛나고, 지도 위 길을 따라 표시가 걷고, 사슬 둘레로 빛이 돕니다.' },
+    { v: 'case-select', where: '난이도 선택', t: '사건 접수 도장', d: '사건 카드를 누르는 순간 사진 위에 붉은 \'수사 개시\' 도장이 찍히고 수사가 시작됩니다.' },
+    { v: 'solved-stamp', where: '문제', t: 'SOLVED 도장', d: '정답을 맞히면 제목 아래에 도장이 쾅 찍힙니다. 문제와 보기는 가리지 않습니다.' },
+    { v: 'wrong-answer', where: '문제', t: '오답 경고등', d: '화면 가장자리가 붉게 깜빡이고 화면 전체가 살짝 흔들립니다.' },
+    { v: 'cape-wave', where: '괴도·도적 소개', t: '바람에 살랑이는 망토', d: '그림 속 망토를 잘라내지 않고 물결 필터로 일렁이게 해 겹쳐 보이지 않습니다.' },
+    { v: 'map-stamps', where: '수학의 비밀지도', t: '우표가 된 층 지도', d: '3층·4층 상자를 구멍 뚫린 우표와 소인으로 꾸몄습니다. 들어올 때 나침반이 방향을 찾고 돋보기에 빛이 스칩니다.' },
+    { v: 'transition', where: '전체', t: '덮이며 바뀌는 화면', d: '새 화면이 이전 화면 위로 천천히 덮여, 바뀌는 부분만 자연스럽게 녹아듭니다. 같은 층의 분류를 바꿀 때는 깜빡임 없이 내용만 바뀝니다.', full: true },
+    { v: 'villain-line', where: '사건 소개', t: '범인의 한마디와 난이도 별', d: '사건을 고르면 범인이 자기 목소리로 도발하고 말풍선이 뜹니다. 대사가 끝나면 난이도 별이 하나씩 쾅쾅 찍힙니다.', wide: true },
+    { v: 'evidence-photo', where: '전시 자세히 보기', t: '찰칵, 증거 사진', d: '셔터 소리와 함께 전시 사진에 플래시가 터지고, 증거 번호 꼬리표가 툭 매달립니다.' },
+    { v: 'case-closed', where: '사건 해결', t: '번개처럼 꽂히는 사건 해결', d: '노란 띠가 번개처럼 옆에서 꽂히며 번쩍이고, 범인이 툭 떨어진 뒤 제목과 CASE CLOSED 도장이 쾅 찍힙니다.', full: true }
+  ];
+  const EASE = [
+    { img: 'angle-fallback', t: '카메라 없이 풀기', was: '팔 각도를 카메라로 재는 문제라, 카메라가 없거나 권한이 막히면 사건을 끝낼 수 없었습니다.', now: '카메라 오류 시 60°·90°·120°·150° 중 고르기가 자동으로 열립니다. 평소에도 버튼으로 열 수 있습니다.' },
+    { img: 'fraction-cards', t: '분수 카드로 답하기', was: "답 '1/6'을 직접 입력해야 해서, 화면 키보드가 없는 키오스크에서 막혔습니다.", now: '1/2·1/3·1/5·1/6 카드를 눌러 고릅니다. 헷갈리기 쉬운 오답을 보기로 넣었습니다.' },
+    { img: 'progress', t: '모은 단서 n/3', was: '단서를 몇 개 모았는지 한눈에 알기 어려웠습니다.', now: "단서 카드 화면에 '모은 단서 n/3'이 나오고, 푼 카드는 흑백으로 바뀌며 그 위에 '조사 완료' 도장이 찍혀 있습니다." },
+    { img: 'record-saved', t: '기록 저장 후 다음 사건으로', was: "'기록 저장하기'를 누르면 사건마다 다른 화면으로 가서 흐름이 끊겼습니다.", now: '저장 완료 안내가 도장처럼 뜬 뒤 난이도 선택으로 돌아가 다음 사건을 바로 고를 수 있습니다.' },
+    { img: 'floor-strip', t: '3층·4층 화면 통일', was: '분류를 바꿀 때마다 제목 글꼴과 버튼 모양·위치가 바뀌었습니다.', now: '맨 위 띠, 왼쪽 버튼, 글꼴·글자 크기, 카드 그림 크기까지 디자인 그림과 똑같이 맞췄습니다. 분류를 바꾸면 카드 내용만 바뀝니다.' }
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('motion-grid').innerHTML = MOTIONS.map(m => `
+    <article class="m${m.wide ? ' wide' : ''}${m.full ? ' full' : ''}">
+      <video src="media/${m.v}.mp4" poster="media/${m.v}.jpg" muted loop playsinline preload="metadata" ${calm ? 'controls' : ''} aria-label="${esc(m.t)} 장면"></video>
+      <div><small>${esc(m.where)}</small><h3>${esc(m.t)}</h3><p>${esc(m.d)}</p></div>
+    </article>`).join('');
+  document.getElementById('ease-list').innerHTML = EASE.map(e => `
+    <article class="e">
+      <img src="media/${e.img}.jpg" alt="${esc(e.t)} 화면">
+      <div><h3>${esc(e.t)}</h3>
+        <p class="was"><b>전에는</b>${esc(e.was)}</p>
+        <p class="now"><b>이제는</b>${esc(e.now)}</p></div>
+    </article>`).join('');
+
+  // 화면에 보일 때만 영상 재생 (동작 줄이기 설정이면 자동 재생 안 함)
+  if (!calm && 'IntersectionObserver' in window) {
+    const watcher = new IntersectionObserver(entries => {
+      for (const en of entries) {
+        const v = en.target;
+        if (en.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+        else v.pause();
+      }
+    }, { threshold: .35 });
+    document.querySelectorAll('.m video').forEach(v => watcher.observe(v));
+  }
+
+  // 체험 화면 크게 보기
+  const screenEl = document.getElementById('screen');
+  document.getElementById('full').addEventListener('click', () => {
+    try {
+      const req = screenEl.requestFullscreen || screenEl.webkitRequestFullscreen;
+      const p = req && req.call(screenEl);
+      if (p && p.catch) p.catch(() => screenEl.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+      if (!req) screenEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (e) { screenEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  });
+}
+</script>
+</body>
+</html>

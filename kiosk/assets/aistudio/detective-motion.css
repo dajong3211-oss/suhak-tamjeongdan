@@ -1,0 +1,265 @@
+.case-portrait-motion { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .kiosk-page.is-active .case-portrait-motion {
+    position: absolute;
+    z-index: 2;
+    display: block;
+    left: 247.2px;
+    top: 302.4px;
+    width: 638.4px;
+    height: 607.2px;
+    overflow: hidden;
+    border-radius: 44px;
+    pointer-events: none;
+  }
+  .hunter-pupil { animation: hunter-scan 6.8s ease-in-out infinite; }
+  .hunter-glint { animation: hunter-lens-glint 6.8s ease-in-out infinite; }
+  .hunter-scarf-tail { animation: hunter-scarf-flutter 4.4s ease-in-out infinite; }
+  .hunter-scarf-fold { animation: hunter-scarf-fold 4.4s ease-in-out infinite; }
+  .thief-marked-card { animation: thief-marked-card-drift 5.8s ease-in-out infinite; }
+  .thief-marked-card-left { --card-angle: 48deg; --card-rise: -20px; --card-drift: -5px; }
+  .thief-marked-card-right {
+    --card-angle: -39deg;
+    --card-rise: -17px;
+    --card-drift: 11px;
+    animation-delay: -.95s;
+  }
+  .thief-cape-tip { animation: thief-cape-flutter 6.2s ease-in-out infinite; }
+  .bandit-cape-tip { animation: bandit-cape-flutter 6.1s ease-in-out infinite; }
+  .bandit-bowstring {
+    transform-origin: 108px 158px;
+    animation: bandit-draw 6.1s ease-in-out infinite;
+  }
+  .bandit-drawing-arm {
+    transform-origin: 216px 205px;
+    animation: bandit-arm-release 6.1s ease-in-out infinite;
+  }
+  .bandit-flight-arrow { animation: bandit-release 6.1s linear infinite; }
+}
+
+@keyframes hunter-scan {
+  0%, 100% { transform: translateX(0); }
+  23%, 34% { transform: translateX(9px); }
+  58%, 70% { transform: translateX(-8px); }
+}
+@keyframes hunter-lens-glint {
+  0%, 100% { opacity: .22; }
+  24%, 61% { opacity: .95; }
+  37%, 74% { opacity: .22; }
+}
+@keyframes hunter-scarf-flutter {
+  0%, 100% { d: path("M205 208C239 195 276 178 320 205C307 212 303 220 298 237C283 225 267 217 251 216C234 232 222 235 194 223Z"); }
+  34% { d: path("M205 208C240 200 278 167 331 192C312 207 309 222 298 237C283 225 267 217 251 216C234 232 222 235 194 223Z"); }
+  68% { d: path("M205 208C240 191 283 185 327 211C311 216 307 226 300 241C283 228 268 221 251 216C234 232 222 235 194 223Z"); }
+}
+@keyframes hunter-scarf-fold {
+  0%, 100% { d: path("M205 214C243 214 268 184 307 199"); }
+  34% { d: path("M205 214C248 210 281 181 316 190"); }
+  68% { d: path("M205 214C247 207 281 193 311 205"); }
+}
+@keyframes thief-marked-card-drift {
+  0%, 100% { transform: translate(0, 3px) rotate(var(--card-angle)); }
+  50% { transform: translate(var(--card-drift), var(--card-rise)) rotate(calc(var(--card-angle) + 19deg)); }
+}
+@keyframes bandit-draw {
+  0%, 12%, 100% { transform: scaleX(.25); opacity: 0; }
+  19% { opacity: .78; }
+  31% { transform: scaleX(1); opacity: .95; }
+  36%, 40% { transform: scaleX(-.21); opacity: .6; }
+  46% { transform: scaleX(.35); opacity: 0; }
+}
+@keyframes bandit-release {
+  0%, 23%, 100% { transform: translateX(10px); opacity: 0; }
+  26%, 32% { transform: translateX(8px); opacity: 1; }
+  37%, 99% { transform: translateX(-132px); opacity: 0; }
+}
+@keyframes bandit-arm-release {
+  0%, 14%, 49%, 100% { transform: none; opacity: 0; }
+  20% { opacity: 1; }
+  31% { transform: translate(5px, 1px) rotate(2.5deg); opacity: 1; }
+  36% { transform: translate(-4px, -1px) rotate(-2deg); opacity: 1; }
+  45% { transform: none; opacity: 1; }
+}
+@keyframes thief-cape-flutter {
+  0%, 14%, 52%, 100% { opacity: 0; }
+  22%, 38% { opacity: .88; }
+  14%, 52% { d: path("M298 210C326 189 369 165 396 186C397 198 395 212 388 222C361 207 331 212 302 224Z"); }
+  30% { d: path("M298 210C326 193 370 156 398 176C399 192 395 208 388 218C360 210 329 215 302 224Z"); }
+}
+@keyframes bandit-cape-flutter {
+  0%, 26%, 53%, 100% { opacity: 0; }
+  33%, 43% { opacity: .88; }
+  26%, 53% { d: path("M296 213C327 211 350 181 372 200C387 211 384 232 373 248C349 248 326 236 301 226Z"); }
+  37% { d: path("M296 213C325 213 356 174 379 193C393 206 388 229 375 245C349 249 326 236 301 226Z"); }
+}
+
+.clue-mark {
+  position: absolute;
+  z-index: 34;
+  color: #ffe3ad;
+  pointer-events: none;
+}
+
+.clue-mark > i {
+  position: absolute;
+  inset: -8px auto auto -8px;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  animation: clue-spark 360ms cubic-bezier(.2,.75,.3,1) both;
+}
+.clue-mark > i:nth-child(1) {
+  --spark-x: -22px;
+  --spark-y: -17px;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+.clue-mark > i:nth-child(2) {
+  --spark-x: 19px;
+  --spark-y: -26px;
+  color: #e8b7f2;
+  border-radius: 50%;
+  animation-delay: 45ms;
+}
+.clue-mark > i:nth-child(3) {
+  --spark-x: 24px;
+  --spark-y: 12px;
+  width: 10px;
+  height: 10px;
+  animation-delay: 80ms;
+}
+.clue-mark[data-variant="correct"] { color: #efadd0; }
+.clue-mark[data-variant="intro"] {
+  z-index: 39;
+  color: #ffd77b;
+  filter: drop-shadow(0 2px 2px #2a140a);
+}
+.clue-mark[data-variant="intro"] > i {
+  width: 29px;
+  height: 29px;
+  inset: -14px auto auto -14px;
+}
+.clue-mark[data-variant="intro"] > i:nth-child(1) { --spark-x: -40px; --spark-y: -36px; }
+.clue-mark[data-variant="intro"] > i:nth-child(2) { --spark-x: 11px; --spark-y: -43px; }
+.clue-mark[data-variant="intro"] > i:nth-child(3) { --spark-x: 40px; --spark-y: -7px; }
+
+#page-01 .p1-photo-card { transform: none; }
+#page-01 .p1-photo-card .hotspot-zoom-frame { display: none; }
+#page-01 #card-hunter { --case-art-x: -159px; }
+#page-01 #card-thief { --case-art-x: -714px; }
+#page-01 #card-bandit { --case-art-x: -1270px; }
+#page-01 .p1-photo-card:focus-visible {
+  outline: 4px solid #ffe3ad;
+  outline-offset: -4px;
+}
+#page-menu .menu-slot-btn[aria-pressed="true"] {
+  z-index: 2;
+  scale: 1.045;
+}
+
+@keyframes clue-spark {
+  0% { transform: translate(0, 0) scale(0) rotate(-24deg); }
+  48% { scale: 1.18; }
+  100% { transform: translate(var(--spark-x), var(--spark-y)) scale(.7) rotate(16deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #page-01 .p1-photo-card::after {
+    position: absolute;
+    inset: 1px -2px 17px;
+    border-radius: 23px;
+    background: url("current/difficulty.png") var(--case-art-x) -221px / 1920px 1080px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 120ms ease, transform 170ms ease-out;
+    content: "";
+  }
+  #page-01 .p1-photo-card:is(:focus-visible, :active, .is-pressed)::after {
+    opacity: 1;
+    transform: scale(1.045);
+    box-shadow: 0 10px 28px #160d0bc0;
+  }
+  @media (hover: hover) {
+    #page-01 .p1-photo-card:hover::after {
+      opacity: 1;
+      transform: scale(1.045);
+      box-shadow: 0 10px 28px #160d0bc0;
+    }
+  }
+
+  #kiosk-stage #page-menu .menu-tabs .menu-slot-btn {
+    transition: background-color 140ms ease, scale 160ms ease;
+  }
+  #page-menu .menu-slot-btn[aria-pressed="false"]:active { scale: 1.02; }
+  #kiosk-stage .scratch-toggle:hover .scratch-toggle-icon,
+  #kiosk-stage .scratch-toggle:focus-visible .scratch-toggle-icon {
+    transform: rotate(-12deg);
+  }
+  .scratch-toggle-icon { transition: transform 160ms ease; }
+  #kiosk-stage [role="status"].is-correct.is-visible,
+  #page-08-overlay.is-open :is(#btn-p8-exhibition, #btn-p8-save) {
+    animation: clue-outline 560ms ease-out;
+  }
+  #page-08-overlay.is-open #btn-p8-save { animation-delay: 100ms; }
+  .route-trace .is-drawn { animation: draw-route 560ms ease-out both; }
+
+  #kiosk-stage .reference-choice.is-selected .reference-choice-ring {
+    animation: answer-stamp 260ms cubic-bezier(.2,.75,.3,1);
+  }
+
+  .reference-choice.is-selected .reference-choice-ring::before {
+    position: absolute;
+    left: calc(50% - 5px);
+    top: calc(50% - 5px);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    box-shadow: 0 -27px #e7b95a, 24px -12px #a798e0, 22px 17px #e7b95a,
+      -22px 17px #a798e0, -24px -12px #e7b95a;
+    animation: answer-sparks 380ms ease-out both;
+    content: "";
+    pointer-events: none;
+  }
+
+  #page-05 .floating-number.is-correct .number-inner {
+    animation: number-found-hop 420ms cubic-bezier(.2,.75,.35,1) both;
+  }
+
+  #kiosk-stage .scratch-toggle:hover .scratch-toggle-icon {
+    animation: pencil-wiggle 360ms ease-in-out;
+  }
+}
+
+@keyframes draw-route {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes clue-outline {
+  0% { outline: 2px solid rgba(255, 227, 173, .9); outline-offset: 2px; }
+  100% { outline: 2px solid rgba(255, 227, 173, 0); outline-offset: 13px; }
+}
+
+@keyframes answer-stamp {
+  0% { scale: .8; }
+  50% { scale: 1.24; }
+  100% { scale: 1; }
+}
+
+@keyframes answer-sparks {
+  0% { scale: .55; opacity: 0; }
+  30% { opacity: 1; }
+  100% { scale: 1.55; opacity: 0; }
+}
+
+@keyframes number-found-hop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  42% { transform: translateY(-17px) scale(1.15); }
+  72% { transform: translateY(3px) scale(1.02); }
+}
+
+@keyframes pencil-wiggle {
+  0%, 100% { rotate: 0deg; }
+  24% { rotate: -12deg; }
+  57% { rotate: 12deg; }
+}

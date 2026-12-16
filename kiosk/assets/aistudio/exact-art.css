@@ -1,0 +1,231 @@
+/* The reference art provides visible controls. HTML targets sit above them. */
+#kiosk-stage button.reference-hit:where(:not(.kiosk-action)),
+#kiosk-stage button.reference-hit:where(:not(.kiosk-action)):hover,
+#kiosk-stage button.reference-hit:where(:not(.kiosk-action)):active,
+#kiosk-stage button.reference-hit:where(:not(.kiosk-action)):disabled,
+#kiosk-stage #page-menu .menu-featured-btn,
+#kiosk-stage #page-menu .menu-featured-btn:hover {
+  border: 0;
+  background: transparent;
+  color: transparent;
+  box-shadow: none;
+  filter: none;
+}
+#kiosk-stage button.reference-hit:where(:not(.kiosk-action)) > * { opacity: 0; }
+#kiosk-stage button.reference-hit:where(:not(.kiosk-action)):focus-visible { outline: 4px dashed #f5eee3; }
+#page-splash::after { display: none; }
+#kiosk-stage #brand-logo { visibility: hidden; }
+#kiosk-stage #page-menu .menu-reference-art { display: block; }
+#kiosk-stage #page-menu .menu-board { background: transparent; }
+
+#kiosk-stage .top-bar.reference-home #btn-home:not(.is-hidden),
+#kiosk-stage .top-bar.reference-back #btn-back:not(.is-hidden),
+#kiosk-stage #page-08-overlay.reference-home #btn-p8-home,
+#kiosk-stage #page-08-overlay.reference-back #btn-p8-back {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+#kiosk-stage .top-bar.reference-home #btn-home svg,
+#kiosk-stage .top-bar.reference-back #btn-back svg,
+#kiosk-stage #page-08-overlay.reference-home #btn-p8-home svg,
+#kiosk-stage #page-08-overlay.reference-back #btn-p8-back svg { opacity: 0; }
+#kiosk-stage .top-bar.reference-back:not(.is-photo-mode) #btn-back { opacity: 1; }
+#kiosk-stage:has(#page-menu.is-active) .top-bar #btn-back { opacity: 1; }
+
+#page-05 .current-number-prompt {
+  display: grid;
+  place-items: center;
+  top: 25.15%;
+  left: 8%;
+  width: 30%;
+  min-width: 0;
+  height: 4.5%;
+  margin: 0;
+  padding: 0;
+  background: #e5b4e6;
+  color: #35241c;
+  font-size: 36px;
+}
+.number-solution-copy {
+  position: absolute;
+  z-index: 6;
+  top: 50%;
+  left: 32.7%;
+  width: 54%;
+  height: 25%;
+  padding: 12px 16px;
+  background: #ead3a7;
+  color: #35241c;
+  font: 750 36px/1.65 Pretendard, sans-serif;
+}
+.number-solution-copy p { margin: 0; }
+.secondary-page .fullpage-photo-bg { opacity: 1 !important; }
+
+#page-menu .menu-heading { visibility: hidden; }
+#page-08-overlay .fullpage-photo-bg { transition: none; }
+
+/* Pointer input preserves the Figma art. Live selection uses a cool accent. */
+#kiosk-stage {
+  --selection-ink: #6b63b5;
+  --selection-light: #dfd8ff;
+  --selection-wash: rgb(107 99 181 / 24%);
+}
+#kiosk-stage .bandit-grid-cell:is(.is-visited, .is-current):not(.is-goal-reached) {
+  background-color: var(--selection-wash);
+  box-shadow: inset 0 0 0 3px var(--selection-ink);
+}
+#kiosk-stage .bandit-grid-cell.is-current:not(.is-goal-reached) {
+  box-shadow: inset 0 0 0 5px var(--selection-ink);
+}
+#kiosk-stage #bandit-player-token:not(.is-goal) {
+  background: var(--selection-light);
+  box-shadow: 0 8px 18px #0007, 0 0 0 6px var(--selection-wash);
+}
+#kiosk-stage #bandit-trail-line { stroke: var(--selection-ink); }
+#kiosk-stage .clue-done-badge {
+  background-color: var(--selection-light);
+  color: #292548;
+}
+#kiosk-stage #stage-toast {
+  border-color: var(--selection-light);
+  color: var(--selection-light);
+}
+
+/* The old filled marker is covered by a live ring in the same position. */
+#kiosk-stage .reference-choice { transform: none; }
+.reference-choice-ring {
+  position: absolute;
+  left: var(--radio-x);
+  top: var(--radio-y);
+  display: grid;
+  place-items: center;
+  width: var(--radio-size);
+  height: var(--radio-size);
+  border-radius: 50%;
+  background: var(--radio-paper);
+  border: 5px solid var(--radio-ink);
+  box-shadow: 0 0 0 3px var(--radio-paper);
+  pointer-events: none;
+}
+.reference-choice.is-selected .reference-choice-ring { border-color: var(--selection-ink); }
+.reference-choice.is-selected .reference-choice-ring::after {
+  width: 48%;
+  height: 48%;
+  border-radius: 50%;
+  background: var(--selection-ink);
+  content: "";
+}
+#page-05 #puzzle-arena {
+  left: 171px;
+  top: 326px;
+  width: 1580px;
+  height: 508px;
+  background: #f4dec4;
+}
+#page-05 .floating-number { color: #594332; }
+#page-05 .floating-number.is-selected:not(.is-correct) .number-inner {
+  color: var(--selection-ink);
+  text-shadow: none;
+}
+#page-05 .floating-number.is-correct .number-inner {
+  color: #9d286e;
+  text-shadow: none;
+}
+
+/* December 6 reference artwork and live controls used by the updated problems. */
+#page-05 #puzzle-arena {
+  left: 148px;
+  top: 393px;
+  width: 1623px;
+  height: 493px;
+  border-radius: 6px;
+  background: #000;
+  overflow: visible;
+}
+#page-05 #puzzle-arena::before {
+  content: "";
+  position: absolute;
+  inset: -61px 0 100%;
+  background: #000;
+  border-radius: 6px 6px 0 0;
+  pointer-events: none;
+}
+#page-05 .floating-number { color: #e7b9ef; }
+#page-05 .floating-number.is-selected:not(.is-correct) .number-inner { color: #ddd4ff; }
+#page-05 .floating-number.is-correct .number-inner { color: #ff85c7; }
+#kiosk-stage .route-live-choice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 7px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #f4eee9;
+  font: 750 28px/1.1 Pretendard, sans-serif;
+  white-space: nowrap;
+}
+#kiosk-stage .route-live-choice .reference-choice-ring {
+  position: static;
+  flex: 0 0 35px;
+  width: 35px;
+  height: 35px;
+  border-width: 4px;
+}
+#kiosk-stage .route-live-choice.is-selected { color: var(--selection-light); }
+#kiosk-stage #btn-angle-hint { left: 1714px; top: 181px; width: 145px; height: 76px; }
+#page-hunter-path-quiz .hunter-answer-box { left: 1088px; top: 672px; width: 463px; height: 225px; }
+#page-bandit-route-quiz #bandit-grid-board { left: 356px; top: 316px; width: 589px; height: 573px; }
+.live-record-count {
+  position: absolute; left: 17.6%; top: 68%; width: 9%; height: 7%;
+  display: grid; place-items: center; z-index: 4;
+  background: #fff2dc; color: #39291e;
+  font: 850 50px Pretendard,sans-serif;
+  pointer-events: none;
+}
+.connection-wire {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 12; pointer-events: none;
+}
+.connection-wire path {
+  fill: none; stroke: #b6a8f1; stroke-width: 5px; stroke-linecap: round;
+}
+
+/* Restore the original parchment where the old next button was printed. */
+#secondary-map::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #271b1a url("current/map-paper.png") 50.179% 62.179% / 77.187% 77.326% no-repeat;
+  clip-path: inset(83.28% 2.85% 7.15% 80.35%);
+  content: "";
+  pointer-events: none;
+}
+
+/* The connection follows pointer input without triggering browser panning. */
+#kiosk-stage #secondary-frame-576-1280 [data-pair-side] {
+  touch-action: none;
+  cursor: grab;
+}
+#kiosk-stage #secondary-frame-576-1280.is-connecting [data-pair-side] { cursor: grabbing; }
+.connection-wire .connection-preview { stroke: #dfd3ff; stroke-width: 6px; }
+
+/* The reference image includes a printed button over the diagonal stripe. */
+#secondary-frame-576-1280::before,
+#secondary-frame-576-1280::after {
+  position: absolute;
+  inset: 80.75% 36.88% 11.34% 36.96%;
+  z-index: 2;
+  content: "";
+  pointer-events: none;
+}
+#secondary-frame-576-1280::before { background: #271b1a; }
+#secondary-frame-576-1280::after {
+  background: #56441b;
+  clip-path: polygon(46% 0, 100% 0, 100% 100%, 0 100%, 0 76%);
+}
+#kiosk-stage #secondary-frame-576-1280 [data-pair-side]:disabled {
+  cursor: default;
+  opacity: 1;
+}
