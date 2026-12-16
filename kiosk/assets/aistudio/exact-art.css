@@ -50,11 +50,13 @@
 .number-solution-copy {
   position: absolute;
   z-index: 6;
-  top: 50%;
+  /* 그림에 남아 있던 옛 설명을 완전히 가리고, 아래 '돌아가기' 버튼은 가리지 않게 */
+  top: 47%;
   left: 32.7%;
   width: 54%;
-  height: 25%;
-  padding: 12px 16px;
+  height: 22.5%;
+  padding: 14px 16px;
+  box-sizing: border-box;
   background: #ead3a7;
   color: #35241c;
   font: 750 36px/1.65 Pretendard, sans-serif;

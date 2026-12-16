@@ -1614,6 +1614,62 @@
         baseShow.call(cam, msg, showRetry && !blocked);
         document.getElementById('btn-angle-touch')?.classList.toggle('dfx-nudge', blocked);
       };
+      // ===== 음성 안내: '양팔을 벌려 주세요' =====
+      const synth = window.speechSynthesis;
+      let koVoice = null;
+      const pickVoice = () => {
+        const list = synth?.getVoices?.() || [];
+        const ko = list.filter(v => /^ko/i.test(v.lang));
+        koVoice = ko.find(v => /google|yuna|heami|sunhi|injoon|natural/i.test(v.name)) || ko[0] || null;
+      };
+      pickVoice();
+      synth?.addEventListener?.('voiceschanged', pickVoice);
+      const say = (text) => {
+        if (!synth || app.soundFx?.isMuted) return;
+        try {
+          synth.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'ko-KR';
+          if (koVoice) u.voice = koVoice;
+          u.rate = 1.02; u.pitch = 1.08; u.volume = .9;
+          synth.speak(u);
+        } catch {}
+      };
+      const camPage = cam.stageEl?.closest('.kiosk-page');
+      let guide = { active: false, last: 0, count: 0, inRangeSaid: 0, wasIn: false };
+      setInterval(() => {
+        const onPage = camPage?.classList.contains('is-active');
+        const live = onPage && cam.stageEl.classList.contains('has-stream') && !cam.isSolved;
+        if (!live) {
+          if (guide.active) { guide = { active: false, last: 0, count: 0, inRangeSaid: 0, wasIn: false }; try { synth?.cancel(); } catch {} }
+          return;
+        }
+        const now = performance.now();
+        if (!guide.active) {
+          guide.active = true;
+          guide.last = now;
+          setTimeout(() => { if (camPage.classList.contains('is-active') && !cam.isSolved) say('양팔을 벌려 주세요!'); }, 700);
+          guide.count = 1;
+          return;
+        }
+        const inRange = cam.stageEl.classList.contains('is-in-range');
+        if (inRange) {
+          if (!guide.wasIn && now - guide.inRangeSaid > 4000) { say('좋아요! 그대로 멈춰요!'); guide.inRangeSaid = now; guide.last = now; }
+          guide.wasIn = true;
+          return;
+        }
+        guide.wasIn = false;
+        if (now - guide.last < 6500 || guide.count >= 6) return;
+        const deg = parseInt(cam.readoutValueEl?.textContent, 10);
+        let line = '양팔을 벌려 주세요!';
+        if (cam.lastMissReason === 'arms') line = '한 걸음 뒤로 가서 양손이 보이게 해 주세요';
+        else if (cam.lastMissReason === 'shoulders') line = '화면 가운데에 서 주세요';
+        else if (Number.isFinite(deg)) line = deg > cam.TARGET_ANGLE ? '팔을 조금만 오므려 주세요' : '팔을 조금 더 벌려 주세요';
+        say(line);
+        guide.last = now;
+        guide.count++;
+      }, 400);
+
       // ?go=angle 로 열리면 괴도 사건의 각도 문제로 바로 이동
       if (new URLSearchParams(location.search).get('go') === 'angle') {
         setTimeout(() => {
